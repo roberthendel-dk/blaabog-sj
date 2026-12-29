@@ -6,7 +6,7 @@ title: Dokumentation til Blå bog-værksted
 
 [Åbn Blå bog-værksted](index.html)
 
-Hele appen er én fil, `index.html`, som åbnes i en browser og virker offline. Hverken fotoet eller teksten bliver sendt til en server.
+Hele appen er én fil, `index.html`, som åbnes i en browser og virker offline. Hverken fotoet eller teksten bliver sendt til en server. Kun et foto fra en URL kræver net.
 
 ## Sådan bruges den
 1. Skriv navn og titel.
@@ -24,6 +24,15 @@ Det seneste arbejde bliver gemt i browseren på den computer, du bruger. "Ny bl�
 - Kun det viste udsnit kommer med i embed-koden og de gemte billeder. Projektfilen indeholder hele fotoet, højst 1.600 pixel på den længste led.
 - Skjulte oplysninger i billedfilen, fx GPS-position, bliver fjernet.
 - Billeder i formatet HEIC fra iPhone virker ikke i alle browsere. Gem dem som JPG.
+
+## Foto fra en URL
+Indsæt fotoets adresse, og tryk "Hent". Adressen skal begynde med `https://` og pege direkte på billedet, fx et foto, der allerede ligger i jeres CMS.
+
+- **Link til fotoet i embed-koden** er slået til fra start. Så er koden kort, og læserens browser henter fotoet fra adressen. Slå det fra for at lægge udsnittet ind i koden i stedet.
+- Bliver et linket foto slettet, flyttet eller skiftet ud på serveren, forsvinder eller ændrer det sig også i grafikken.
+- Et linket foto bliver hentet i fuld størrelse. Det, du har skåret fra, og skjulte oplysninger i filen kan derfor stadig findes på adressen.
+- Nogle servere lader ikke appen læse fotoet. Så virker det kun som link, og PNG og PDF kræver, at du henter fotoet ned og vælger det som fil.
+- Link kun til fotos, I selv har liggende eller har aftale om at bruge.
 
 ## Oplysninger
 | Vis som | Skriv | Resultat |
@@ -48,7 +57,7 @@ Skriv navn på første linje, titel på den næste og derefter `Overskrift: teks
 | Ren SVG | Kræver, at CMS'et tillader SVG |
 | Iframe uden mobiludgave | Reserve, hvis standardkoden ikke vises rigtigt |
 
-Fotoet ligger i selve koden, så den er længere end i de andre værktøjer. Størrelsen står under koden. Afviser CMS'et den, så brug et mindre foto i grafikken eller gem som PNG.
+Fotoet ligger i selve koden, medmindre du linker til en URL. Størrelsen står under koden. Afviser CMS'et en lang kode, så læg fotoet i CMS'et, og hent det fra dets URL.
 
 ## Ret i koden
 `VERSION`, `KREDIT` og `FONT` står øverst i scriptet, symbolerne i `IKON`, de faste overskrifter i `FASTE` og målene i `FORM`.

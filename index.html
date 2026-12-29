@@ -42,7 +42,8 @@ article footer{margin-top:14px}#version{text-align:center;margin:0;padding:18px 
 <label>Titel<input data-s="titel" maxlength="120" placeholder="Fx: Formand for borgerforeningen"></label>
 <label>Kort om personen<textarea data-s="intro" maxlength="400" rows="2" placeholder="Valgfri tekst under titlen"></textarea></label>
 <div class="lab" role="group" aria-label="Foto">Foto<div class="to"><button data-foto="1">Med foto</button><button data-foto="0">Uden foto</button></div><div class="foto" id="fotofelt" style="margin-top:8px"><div class="gem"><button id="vaelgfoto">Vælg foto</button><button id="fjernfoto">Fjern foto</button><input id="fotofil" type="file" accept="image/*" hidden></div><p id="fotohjaelp"></p>
-<div id="fotovalg"><label>Fotokredit<input data-s="fkredit" maxlength="60" placeholder="Fx: Foto: Fornavn Efternavn"></label>
+<label style="margin:12px 0 0">Eller hent fra en URL<span style="display:flex;gap:6px;margin-top:5px"><input id="fotourl" type="url" inputmode="url" maxlength="2000" placeholder="https://…/foto.jpg" style="margin:0;min-width:0"><button id="henturl">Hent</button></span></label>
+<div id="fotovalg"><label id="fflink"><input data-s="flink" type="checkbox"> Link til fotoet i embed-koden</label><label>Fotokredit<input data-s="fkredit" maxlength="60" placeholder="Fx: Foto: Fornavn Efternavn"></label>
 <label>Udsnit<select data-s="fform"><option value="staaende">Stående</option><option value="kvadrat">Kvadrat</option><option value="rund">Rundt</option><option value="liggende">Liggende</option></select></label>
 <label>Zoom<input data-s="fz" type="range" min="1" max="4" step="0.01"></label><label>Flyt til siden<input data-s="fx" type="range" min="0" max="1" step="0.01"></label><label>Flyt op og ned<input data-s="fy" type="range" min="0" max="1" step="0.01"></label>
 <label><input data-s="fsh" type="checkbox"> Sort-hvidt</label></div></div></div>
@@ -75,7 +76,7 @@ Karriere:
 <script>
 'use strict';
 /* Versionsnummer og standardkredit rettes her */
-const VERSION='1.1',KREDIT='Grafik: Robert Hendel',FONT='Helvetica,Arial,sans-serif',MAXP=20;
+const VERSION='1.2',KREDIT='Grafik: Robert Hendel',FONT='Helvetica,Arial,sans-serif',MAXP=20;
 const $=id=>document.getElementById(id),clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 
@@ -111,7 +112,7 @@ const TYPER={tekst:'Tekst',aar:'Tidslinje',liste:'Punkter',citat:'Citat'};
 const HJAELP={tekst:'Skriv teksten her',aar:'Én linje pr. punkt, fx:\n2015-2019: Skoleleder',liste:'Én linje pr. punkt',citat:'Skriv citatet'};
 const FASTE={'Født':['kage','tekst','Fx 12. marts 1975'],'Bopæl':['hus','tekst','Fx Næstved'],'Familie':['familie','tekst'],'Uddannelse':['skole','aar','Én linje pr. punkt, fx:\n1998-2003: Læreruddannelsen'],'Karriere':['job','aar'],'Tillidshverv':['valg','liste'],'Fritid':['fritid','tekst'],'Aktuel':['aktuel','tekst','Hvorfor er personen i avisen nu?'],'Hæder':['medalje','aar','Én linje pr. punkt, fx:\n2019: Årets underviser'],'Citat':['tale','citat']};
 const nyt=(n='')=>({n:n==='Citat'?'':n,t:'',y:FASTE[n]?.[1]||'tekst',i:FASTE[n]?.[0]||'punkt'});
-const init=()=>({v:1,navn:'',titel:'',intro:'',visfoto:true,foto:'',fkredit:'',fform:'staaende',fplads:'venstre',fz:1,fx:.5,fy:.3,fsh:false,retning:'lodret',bredde:'smal',maerkat:'Blå bog',color:'#f58b1b',bg:'#fcf9f4',kilde:'',kredit:KREDIT,punkter:['Født','Bopæl','Familie','Uddannelse','Karriere','Fritid'].map(nyt)});
+const init=()=>({v:1,navn:'',titel:'',intro:'',visfoto:true,foto:'',furl:'',flink:false,fkredit:'',fform:'staaende',fplads:'venstre',fz:1,fx:.5,fy:.3,fsh:false,retning:'lodret',bredde:'smal',maerkat:'Blå bog',color:'#f58b1b',bg:'#fcf9f4',kilde:'',kredit:KREDIT,punkter:['Født','Bopæl','Familie','Uddannelse','Karriere','Fritid'].map(nyt)});
 const EKS={navn:'Karen Eksempel',titel:'Formand for borgerforeningen',intro:'Opdigtet eksempel',fkredit:'Illustration: Opdigtet',fform:'staaende',fz:1,fx:.5,fy:.5,punkter:[['Født','12. marts 1975'],['Bopæl','Rækkehus i en landsby på Sydsjælland'],['Familie','Gift og mor til to'],['Uddannelse','1998-2002: Læreruddannelsen\n2012: Diplom i ledelse'],['Karriere','2002-2013: Lærer på en folkeskole\n2013-2020: Viceskoleleder\n2020-: Skoleleder'],['Tillidshverv','Formand for borgerforeningen\nMedlem af menighedsrådet'],['Fritid','Synger i kor og bader om vinteren'],['Citat','Jeg kan ikke lade være med at blande mig.']]};
 let s=init();
 const fyldt=()=>s.punkter.filter(q=>q.t.trim()),noget=()=>!!(s.navn.trim()||fyldt().length);
@@ -121,11 +122,23 @@ const FOTOS={},FMAX=1600;
 const foto=()=>s.visfoto&&FOTOS[s.foto]||null;
 const billede=src=>new Promise((ok,nej)=>{let i=new Image();i.onload=()=>ok(i);i.onerror=nej;i.src=src});
 /* Skaleres ned og kodes om. Dermed forsvinder skjulte oplysninger som GPS-position */
-async function læsFoto(fil){let u=URL.createObjectURL(fil);try{let i=await billede(u),w=i.naturalWidth,h=i.naturalHeight;if(!w||!h)throw 0;let k=Math.min(1,FMAX/Math.max(w,h)),c=document.createElement('canvas'),x=c.getContext('2d');c.width=Math.round(w*k);c.height=Math.round(h*k);x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.88)}finally{URL.revokeObjectURL(u)}}
+async function læsFoto(fil){let u=URL.createObjectURL(fil);try{return omkod(await billede(u))}finally{URL.revokeObjectURL(u)}}
+function omkod(i){let w=i.naturalWidth,h=i.naturalHeight;if(!w||!h)throw 0;let k=Math.min(1,FMAX/Math.max(w,h)),c=document.createElement('canvas'),x=c.getContext('2d');c.width=Math.round(w*k);c.height=Math.round(h*k);x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.88)}
 let løbe=0;
-async function husk(src,id='f'+Date.now()+'-'+ ++løbe){let img=await billede(src);FOTOS[id]={src,img,w:img.naturalWidth,h:img.naturalHeight};return id}
+/* src er enten selve fotoet eller en adresse, hvis fotoets server ikke lader appen læse det. Så er ren falsk, og fotoet kan kun vises via link */
+const nytId=()=>'f'+Date.now()+'-'+ ++løbe;
+async function husk(src,id=nytId()){let img=await billede(src);if(!img.naturalWidth)throw 0;FOTOS[id]={src,img,w:img.naturalWidth,h:img.naturalHeight,ren:src.startsWith('data:')};return id}
 async function brugFoto(fil){if(!fil)return;let id;try{id=await husk(await læsFoto(fil))}catch{return besked('Fotoet kan ikke læses. Gem det som JPG eller PNG, og prøv igen. Billeder fra iPhone i formatet HEIC virker ikke i alle browsere.')}
-commit();let f=FOTOS[id];Object.assign(s,{foto:id,fz:1,fx:.5,fy:f.h>f.w?.3:.5,fkredit:'',visfoto:true});besked(Math.min(f.w,f.h)<350?'Fotoet er kun '+f.w+' x '+f.h+' pixel og kan blive uskarpt.':'');sync();commit()}
+sætFoto(id)}
+function sætFoto(id,furl=''){commit();let f=FOTOS[id];Object.assign(s,{foto:id,furl,flink:!!furl,fz:1,fx:.5,fy:f.h>f.w?.3:.5,fkredit:'',visfoto:true});besked(Math.min(f.w,f.h)<350?'Fotoet er kun '+f.w+' x '+f.h+' pixel og kan blive uskarpt.':f.ren?'':'Fotoet kan bruges i embed-koden, men ikke i PNG og PDF, for serveren giver ikke appen lov til at læse det. Hent det ned, og vælg det som fil, hvis du skal bruge PNG eller PDF.');sync();commit()}
+const httpsUrl=t=>{try{let u=new URL(t);return u.protocol==='https:'&&!u.username&&u.href.length<=2000?u.href:''}catch{return''}};
+/* Prøver først at læse fotoet, så det også virker i PNG og PDF. Ellers bruges adressen alene */
+async function hentUrl(){let t=$('fotourl').value.trim();if(!t)return $('fotourl').focus();let u=httpsUrl(t);if(!u)return besked('Adressen skal begynde med https:// og pege direkte på et billede.');
+let b=$('henturl');b.disabled=true;b.textContent='Henter';try{let id;try{id=await husk(omkod(await new Promise((ok,nej)=>{let i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=nej;i.src=u})))}catch{id=await husk(u)}sætFoto(id,u)}catch{besked('Fotoet kan ikke hentes. Adressen skal pege direkte på et billede, ikke på en side med et billede. Højreklik på billedet, og vælg "Kopiér billedadresse".')}finally{b.disabled=false;b.textContent='Hent'}}
+/* Sand, mens der laves embed-kode. Så linkes der til fotoet, hvis det er valgt */
+let embed=false;const tilEmbed=f=>{embed=true;try{return f()}finally{embed=false}},linkes=()=>!foto().ren||embed&&s.flink&&!!s.furl;
+/* Fotoet via adresse: hele fotoet ligger bag en ramme. Målene står i id'et, så flere grafikker på samme side ikke forstyrrer hinanden */
+function viaLink(x,y,w,h,fo){let f=foto(),k=skala(f,w,h),W=f.w*k,H=f.h*k,n=v=>+v.toFixed(2),id='bb-sh-'+fo,rid='bb-r-'+fo+'-'+w,rund=s.fform==='rund';return'<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" style="width:'+w+'px;height:'+h+'px;overflow:hidden">'+(rund?'<clipPath id="'+rid+'"><circle cx="'+w/2+'" cy="'+h/2+'" r="'+(w/2-1)+'"/></clipPath>':'')+(s.fsh?'<filter id="'+id+'" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/></filter>':'')+(rund?'<g clip-path="url(#'+rid+')">':'')+'<image x="'+n((w-W)*s.fx)+'" y="'+n((h-H)*s.fy)+'" width="'+n(W)+'" height="'+n(H)+'" preserveAspectRatio="none"'+(s.fsh?' filter="url(#'+id+')"':'')+' href="'+esc(foto().ren?s.furl:f.src)+'"/>'+(rund?'</g>':'')+'</svg>'}
 /* Hvor stort fotoet er i grafikken, når det dækker rammen på w x h */
 const skala=(f,w,h)=>Math.max(w/f.w,h/f.h)*s.fz;
 /* Skærer det valgte udsnit ud. Kun udsnittet kommer med i det, læseren får. Det runde foto får baggrundens farve i hjørnerne, så det virker i PDF og alle CMS'er */
@@ -169,7 +182,7 @@ let felt=(k,t)=>t&&(edit?'<g data-felt="'+k+'">'+t+'</g>':t);
 /* Hovedet: foto, mærkat, navn, titel og tekst */
 let F=foto(),plads=edit&&!F&&s.visfoto,ligger=s.fform==='liggende',stort=s.fplads==='stort',over=stort&&(smal||fo==='bred'&&ligger),pw=0,ph=0,px=m,bund=m;
 if(F||plads){pw=over?B:stort?(fo==='bred'?320:424):fb*(ligger?1.25:1);if(s.fform==='rund')pw=Math.min(pw,stort?260:pw);pw=Math.round(pw);ph=Math.round(pw*FORHOLD[s.fform]);if(s.fplads==='hoejre')px=w-m-pw;
-if(F)ud+='<image x="'+px+'" y="'+m+'" width="'+pw+'" height="'+ph+'" preserveAspectRatio="none" href="'+udsnit(pw,ph)+'"/>'+(s.fform==='rund'?'<circle cx="'+(px+pw/2)+'" cy="'+(m+ph/2)+'" r="'+(pw/2-1.5)+'" fill="none" stroke="'+c+'" stroke-width="3"/>':'');
+if(F)ud+=(linkes()?viaLink(px,m,pw,ph,fo):'<image x="'+px+'" y="'+m+'" width="'+pw+'" height="'+ph+'" preserveAspectRatio="none" href="'+udsnit(pw,ph)+'"/>')+(s.fform==='rund'?'<circle cx="'+(px+pw/2)+'" cy="'+(m+ph/2)+'" r="'+(pw/2-1.5)+'" fill="none" stroke="'+c+'" stroke-width="3"/>':'');
 else{let r=s.fform==='rund';ud+='<g data-vaelgfoto="1">'+(r?'<circle cx="'+(px+pw/2)+'" cy="'+(m+ph/2)+'" r="'+pw/2+'" fill="#ece4d8"/>':'<rect x="'+px+'" y="'+m+'" width="'+pw+'" height="'+ph+'" fill="#ece4d8"/>')+txt(px+pw/2,m+ph/2+5,'Vælg foto',15,700,GRÅ,' text-anchor="middle"')+'</g>'}
 bund=m+ph;if(F&&s.fkredit.trim()){let t='';bund+=3;for(let l of linjer(s.fkredit,pw,kz-1)){bund+=(kz-1)*1.3;t+=txt(px,bund,l,kz-1,400,GRÅ)}ud+=felt('fkredit',t);bund+=3}}
 let ved=pw&&!over,gab=smal?18:28,tx=ved&&s.fplads!=='hoejre'?m+pw+gab:m,tb=ved?B-pw-gab:B,y=over?bund+18:m,mk=s.maerkat.trim();
@@ -227,14 +240,15 @@ $('paper').onclick=e=>{if(e.target.closest('[data-vaelgfoto]'))return $('fotofil
 
 /* ---------- Foto: vælg, træk ind, indsæt og flyt udsnittet ---------- */
 $('vaelgfoto').onclick=()=>$('fotofil').click();$('fotofil').onchange=e=>{let f=e.target.files[0];e.target.value='';brugFoto(f)};
-$('fjernfoto').onclick=()=>{s.foto='';s.fkredit='';sync();commit()};
+$('henturl').onclick=hentUrl;$('fotourl').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();hentUrl()}};
+$('fjernfoto').onclick=()=>{s.foto=s.furl=s.fkredit='';s.flink=false;sync();commit()};
 const filer=e=>[...(e.dataTransfer?.types||[])].includes('Files');
 addEventListener('dragover',e=>{if(!filer(e))return;e.preventDefault();$('fotofelt').classList.add('over')});addEventListener('dragleave',e=>{if(!e.relatedTarget)$('fotofelt').classList.remove('over')});
 addEventListener('drop',e=>{if(!filer(e))return;e.preventDefault();$('fotofelt').classList.remove('over');let f=e.dataTransfer.files[0];f?.name.endsWith('.json')?åbn(f):brugFoto(f)});
 addEventListener('paste',e=>{let f=[...(e.clipboardData?.files||[])].find(f=>f.type.startsWith('image/'));if(f&&!document.querySelector('dialog[open]')){e.preventDefault();brugFoto(f)}});
 $('paper').addEventListener('dragstart',e=>e.preventDefault());
-$('paper').addEventListener('pointerdown',e=>{let el=e.target.closest('image'),f=foto();if(!el||!f||e.button)return;e.preventDefault();let w=+el.getAttribute('width'),h=+el.getAttribute('height'),k=skala(f,w,h),r=el.getBoundingClientRect().width/w,x=e.clientX,y=e.clientY,fx=s.fx,fy=s.fy,mx=f.w*k-w,my=f.h*k-h;
-let flyt=o=>{if(o.pointerId!==e.pointerId)return;s.fx=mx>.5?clamp(fx-(o.clientX-x)/r/mx,0,1):fx;s.fy=my>.5?clamp(fy-(o.clientY-y)/r/my,0,1):fy;el.setAttribute('href',udsnit(w,h))},slip=o=>{if(o.pointerId!==e.pointerId)return;removeEventListener('pointermove',flyt);removeEventListener('pointerup',slip);removeEventListener('pointercancel',slip);sync();commit()};
+$('paper').addEventListener('pointerdown',e=>{let el=e.target.closest('image'),f=foto();if(!el||!f||e.button)return;e.preventDefault();let ydre=el.closest('svg'),ramme=ydre.hasAttribute('x')?ydre:el,w=+ramme.getAttribute('width'),h=+ramme.getAttribute('height'),k=skala(f,w,h),r=el.getBoundingClientRect().width/ +el.getAttribute('width'),x=e.clientX,y=e.clientY,fx=s.fx,fy=s.fy,mx=f.w*k-w,my=f.h*k-h;
+let flyt=o=>{if(o.pointerId!==e.pointerId)return;s.fx=mx>.5?clamp(fx-(o.clientX-x)/r/mx,0,1):fx;s.fy=my>.5?clamp(fy-(o.clientY-y)/r/my,0,1):fy;if(ramme===el)el.setAttribute('href',udsnit(w,h));else{el.setAttribute('x',-mx*s.fx);el.setAttribute('y',-my*s.fy)}},slip=o=>{if(o.pointerId!==e.pointerId)return;removeEventListener('pointermove',flyt);removeEventListener('pointerup',slip);removeEventListener('pointercancel',slip);sync();commit()};
 addEventListener('pointermove',flyt);addEventListener('pointerup',slip);addEventListener('pointercancel',slip)});
 
 /* ---------- Indsæt fra tekst ---------- */
@@ -256,6 +270,7 @@ besked([r.punkter.length>pl?'Der er plads til '+MAXP+'. De sidste '+(r.punkter.l
 function besked(t){$('msg').hidden=!t;$('msg').firstChild.textContent=t||'';if(t)$('msg').scrollIntoView({block:'nearest'})}$('msg').lastChild.onclick=()=>besked();
 function show(){$('paper').innerHTML=tegnAlt(form(),true).t;let n=fyldt().length,f=FOTOS[s.foto],v=s.retning==='vandret';$('status').textContent=(n===1?'1 oplysning':n+' oplysninger')+' udfyldt'+(foto()&&!s.fkredit.trim()?' · Fotoet mangler kredit':'');
 document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===s.retning));document.querySelectorAll('[data-foto]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.foto==='1')===s.visfoto));$('fotofelt').hidden=$('ffplads').hidden=!s.visfoto;$('fbredde').hidden=v;$('fotovalg').hidden=$('fjernfoto').hidden=!f;$('vaelgfoto').textContent=f?'Skift foto':'Vælg foto';
+$('fflink').hidden=!s.furl;document.querySelector('[data-s=flink]').disabled=!!f&&!f.ren;
 $('fotohjaelp').textContent=f?'Træk i fotoet i grafikken for at flytte udsnittet.':'Eller træk et foto hertil. Du kan også indsætte et kopieret billede.';
 for(let b of[$('export'),$('mobilvis'),...document.querySelectorAll('[data-gem]')])b.disabled=!noget()&&b.dataset.gem!=='json'}
 let hist=[],pos=-1,zt=0,gemtFoto=null,fotoFejl=false;const LAGER='blaabog-vaerksted';
@@ -263,7 +278,7 @@ let hist=[],pos=-1,zt=0,gemtFoto=null,fotoFejl=false;const LAGER='blaabog-vaerks
 function lager(j){try{localStorage.setItem(LAGER,j)}catch{}if(gemtFoto===s.foto)return;gemtFoto=s.foto;let f=FOTOS[s.foto];try{localStorage.removeItem(LAGER+'-foto');if(f)localStorage.setItem(LAGER+'-foto',JSON.stringify({id:s.foto,src:f.src}))}catch{if(!fotoFejl){fotoFejl=true;besked('Browseren har ikke plads til at huske fotoet. Brug "Gem projekt", hvis du vil arbejde videre senere.')}}}
 function commit(){clearTimeout(zt);let j=JSON.stringify(s);lager(j);if(j!==hist[pos]){hist=hist.slice(Math.max(0,pos-198),pos+1);hist.push(j);pos=hist.length-1}knapper()}
 const knapper=()=>{$('undo').disabled=pos<1;$('redo').disabled=pos>=hist.length-1},commitSnart=()=>{clearTimeout(zt);zt=setTimeout(commit,450)};
-function sync(){document.querySelectorAll('[data-s]').forEach(e=>e[e.type==='checkbox'?'checked':'value']=s[e.dataset.s]);liste();show()}
+function sync(){document.querySelectorAll('[data-s]').forEach(e=>e[e.type==='checkbox'?'checked':'value']=s[e.dataset.s]);$('fotourl').value=s.furl;liste();show()}
 function færdig(){liste();show();commit()}
 function hop(n){commit();if(!hist[pos+n])return;pos+=n;s=JSON.parse(hist[pos]);åben=-1;lager(hist[pos]);knapper();besked();sync()}
 $('undo').onclick=()=>hop(-1);$('redo').onclick=()=>hop(1);addEventListener('pagehide',commit);
@@ -275,7 +290,7 @@ document.querySelectorAll('[data-foto]').forEach(b=>b.onclick=()=>{s.visfoto=b.d
 $('reset').onclick=()=>{commit();s=init();åben=-1;besked('Ny blå bog. Brug Fortryd, hvis du vil have den forrige tilbage.');sync();commit()};
 /* Eksemplets portræt er tegnet og forestiller ingen */
 function silhuet(){let c=document.createElement('canvas'),x=c.getContext('2d');c.width=800;c.height=1000;x.fillStyle='#d9e4e6';x.fillRect(0,0,800,1000);let o=(f,...a)=>{x.fillStyle=f;x.beginPath();x.ellipse(...a,0,0,7);x.fill()};o('#4a3b35',400,400,205,235);o('#4a3b35',400,540,215,150);o('#0f5c66',400,1010,340,290);x.fillStyle='#d9a98a';x.fillRect(340,560,120,190);o('#d9a98a',400,745,60,34);o('#e6b999',400,430,150,190);x.fillStyle='#4a3b35';x.beginPath();x.moveTo(245,400);x.bezierCurveTo(250,130,550,130,555,400);x.bezierCurveTo(500,330,420,300,370,290);x.bezierCurveTo(330,340,280,360,245,400);x.fill();return c.toDataURL('image/jpeg',.9)}
-$('eks').onclick=async()=>{commit();let id=await husk(silhuet(),'eksempel');s={...s,...EKS,foto:id,visfoto:true,punkter:EKS.punkter.map(([n,t])=>({...nyt(n),t}))};åben=-1;besked('Eksemplet er opdigtet. Brug Fortryd, hvis du vil have din egen blå bog tilbage.');sync();commit()};
+$('eks').onclick=async()=>{commit();let id=await husk(silhuet(),'eksempel');s={...s,...EKS,foto:id,furl:'',flink:false,visfoto:true,punkter:EKS.punkter.map(([n,t])=>({...nyt(n),t}))};åben=-1;besked('Eksemplet er opdigtet. Brug Fortryd, hvis du vil have din egen blå bog tilbage.');sync();commit()};
 $('mobilvis').onclick=()=>{$('mobilramme').innerHTML=tegnAlt('smal').t;$('mobil').showModal()};$('mobilluk').onclick=()=>$('mobil').close();
 
 /* ---------- Embed-koder ---------- */
@@ -285,8 +300,8 @@ const side=(g,m='')=>'<!doctype html><html lang="da"><meta charset="utf-8"><meta
 const iframe=(flex=true)=>{let P=fo=>{let g=tegnAlt(fo);return g.h/g.w*100},fo=form(),b=P(fo),sm=P('smal'),d=(sm-b).toFixed(2),skift=flex&&fo!=='smal',ti=esc(s.navn||'Blå bog');
 return'<div style="width:100%'+(fo==='smal'?';max-width:448px':'')+'"><div style="position:relative;width:100%;height:0;padding-top:'+(skift?'calc('+b.toFixed(2)+'% + clamp('+(d<0?d+'%,(100% - 599px)*9999,0px':'0px,(599px - 100%)*9999,'+d+'%')+'))':b.toFixed(2)+'%')+'"><iframe title="'+ti+'" sandbox="" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" srcdoc="'+esc(side(skift?skærm():tegnAlt().t))+'"></iframe></div></div>'};
 function prepare(){let i=+$('format').value,smal=form()==='smal',skifter=smal?'':s.retning==='vandret'?' På telefoner skifter den selv til én spalte, så teksten kan læses.':' På telefoner skifter den selv til den smalle udgave.';
-$('code').value=[()=>iframe(),skærm,()=>tegnAlt().t,()=>iframe(false)][i]();
-$('info').textContent=['Uden scripts. Kræver tilladelse til iframe og srcdoc.'+skifter,'Uden script. Indsæt i et HTML-felt, der tillader SVG.'+skifter,'Uden script og <style>. Kræver, at CMS\'et tillader SVG.'+(smal?'':' Skaleres ned på telefoner, så teksten bliver lille.'),'Reserve, hvis standardkoden ikke vises rigtigt.'+(smal?'':' Skaleres ned på telefoner, så teksten bliver lille.')][i]+' · '+Math.ceil(new Blob([$('code').value]).size/1024)+' kB'+(foto()?' med fotoet':'');
+$('code').value=[()=>iframe(),skærm,()=>tegnAlt().t,()=>iframe(false)].map(f=>()=>tilEmbed(f))[i]();
+$('info').textContent=['Uden scripts. Kræver tilladelse til iframe og srcdoc.'+skifter,'Uden script. Indsæt i et HTML-felt, der tillader SVG.'+skifter,'Uden script og <style>. Kræver, at CMS\'et tillader SVG.'+(smal?'':' Skaleres ned på telefoner, så teksten bliver lille.'),'Reserve, hvis standardkoden ikke vises rigtigt.'+(smal?'':' Skaleres ned på telefoner, så teksten bliver lille.')][i]+' · '+Math.ceil(new Blob([$('code').value]).size/1024)+' kB'+(!foto()?'':tilEmbed(linkes)?' · Fotoet hentes fra '+new URL(s.furl).hostname:' med fotoet');
 $('copy').textContent='Kopiér kode';$('code').select()}
 $('export').onclick=()=>{$('modal').showModal();prepare()};$('format').onchange=prepare;$('close').onclick=()=>$('modal').close();
 $('copy').onclick=async()=>{let t=$('code');t.select();try{await navigator.clipboard.writeText(t.value);$('copy').textContent='Kopieret ✓'}catch{$('copy').textContent=document.execCommand('copy')?'Kopieret ✓':'Brug ⌘C / Ctrl+C'}};
@@ -330,27 +345,27 @@ return new Blob(dele,{type:'application/pdf'})}
 const strøm=(b,T)=>new Response(new Blob([b]).stream().pipeThrough(T)).arrayBuffer().then(x=>new Uint8Array(x));
 function save(blob,ext){let a=document.createElement('a'),n=s.navn.trim().replace(/[^\p{L}\d]+/gu,'-').replace(/^-|-$/g,'');a.href=URL.createObjectURL(blob);a.download='Blaa-bog'+(n?'-'+n:'')+(ext==='json'?'-projekt':'')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 const GEM={svg:()=>new Blob([tegnAlt().t],{type:'image/svg+xml;charset=utf-8'}),pdf:()=>pdf(tegnAlt().t),
-html:()=>new Blob([side(skærm(),'max-width:'+FORM[form()].w+'px;margin:auto')],{type:'text/html;charset=utf-8'}),
+html:()=>new Blob([side(tilEmbed(skærm),'max-width:'+FORM[form()].w+'px;margin:auto')],{type:'text/html;charset=utf-8'}),
 json:()=>new Blob([JSON.stringify({format:'blaabog-projekt',version:1,data:s,foto:FOTOS[s.foto]?.src||''},null,1)],{type:'application/json'}),
 png:()=>new Promise((ok,nej)=>{let g=tegnAlt(),k=Math.min(g.w<500?4:2.5,16000/g.h),img=new Image(),cv=document.createElement('canvas');cv.width=Math.round(g.w*k);cv.height=Math.round(g.h*k);
 img.onload=async()=>{/* Safari skal have et øjeblik til fotoet inde i SVG'en */await new Promise(r=>setTimeout(r,foto()?150:0));cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(img.src);cv.toBlob(b=>b?ok(b):nej(),'image/png')};img.onerror=nej;
 img.src=URL.createObjectURL(new Blob([g.t.replace('width="100%"','width="'+cv.width+'" height="'+cv.height+'"').replace(/style="[^"]*"/,'')],{type:'image/svg+xml;charset=utf-8'}))})};
-document.querySelectorAll('[data-gem]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{save(await GEM[b.dataset.gem](),b.dataset.gem)}catch{besked('Filen kunne ikke gemmes i denne browser.')}b.disabled=false});
+document.querySelectorAll('[data-gem]').forEach(b=>b.onclick=async()=>{if(foto()&&!foto().ren&&['png','pdf'].includes(b.dataset.gem))return besked('Fotoet kan ikke komme med i PNG og PDF, for serveren giver ikke appen lov til at læse det. Hent det ned, og vælg det som fil.');b.disabled=true;try{save(await GEM[b.dataset.gem](),b.dataset.gem)}catch{besked('Filen kunne ikke gemmes i denne browser.')}b.disabled=false});
 /* Kontrollerer en tilstand udefra. Returnerer en ren kopi eller null */
 function tjek(d){if(!d||d.v!==1||!Array.isArray(d.punkter))return null;let r=init(),t=(v,n)=>typeof v==='string'?v.slice(0,n):'';
-for(let[k,n]of[['navn',70],['titel',120],['intro',400],['fkredit',60],['maerkat',30],['kilde',90],['kredit',40],['foto',40]])r[k]=t(d[k],n);r.fsh=d.fsh===true;r.visfoto=d.visfoto!==false&&d.fplads!=='ingen';
+for(let[k,n]of[['navn',70],['titel',120],['intro',400],['fkredit',60],['maerkat',30],['kilde',90],['kredit',40],['foto',40]])r[k]=t(d[k],n);r.fsh=d.fsh===true;r.furl=httpsUrl(t(d.furl,2000));r.flink=!!r.furl&&d.flink===true;r.visfoto=d.visfoto!==false&&d.fplads!=='ingen';
 for(let[k,a,b]of[['fz',1,4],['fx',0,1],['fy',0,1]])if(Number.isFinite(d[k]))r[k]=clamp(d[k],a,b);
 document.querySelectorAll('select[data-s]').forEach(e=>{let k=e.dataset.s;if([...e.options].some(o=>o.value===d[k]))r[k]=d[k]});if(d.retning==='vandret')r.retning='vandret';
 r.punkter=d.punkter.slice(0,MAXP).filter(q=>q&&typeof q==='object').map(q=>({n:t(q.n,50),t:t(q.t,1200),y:typeof q.y==='string'&&Object.hasOwn(TYPER,q.y)?q.y:'tekst',i:typeof q.i==='string'&&Object.hasOwn(IKON,q.i)?q.i:'punkt'}));return r}
-const fotoOk=x=>typeof x==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x);
+const fotoOk=x=>typeof x==='string'&&(!!httpsUrl(x)||/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x));
 $('open').onclick=()=>$('file').click();$('file').onchange=e=>{let f=e.target.files[0];e.target.value='';if(f)åbn(f)};
 async function åbn(f){let d;try{d=JSON.parse(await f.text())}catch{}
 let r=d?.format==='blaabog-projekt'?tjek(d.data):null;if(!r)return besked('Filen kan ikke læses. Vælg en projektfil, der er gemt med "Gem projekt" i Blå bog-værksted.');
-let fejl=false;r.foto='';if(d.foto)try{if(!fotoOk(d.foto))throw 0;r.foto=await husk(d.foto)}catch{fejl=true}commit();s=r;åben=-1;besked(fejl?'Fotoet i filen kunne ikke læses. Vælg det igen.':'');sync();commit()}
+let fejl=false;r.foto='';if(d.foto)try{if(!fotoOk(d.foto))throw 0;r.foto=await husk(d.foto);if(!FOTOS[r.foto].ren){r.furl=d.foto;r.flink=true}}catch{fejl=true}commit();s=r;åben=-1;besked(fejl?'Fotoet i filen kunne ikke læses. Vælg det igen.':'');sync();commit()}
 
 /* ---------- Start. Det seneste arbejde ligger i browseren ---------- */
 $('version').textContent='Udviklet af RH - version '+VERSION;
 (async()=>{let r=null;try{r=tjek(JSON.parse(localStorage.getItem(LAGER)))}catch{}
-if(r?.foto){let id=r.foto;r.foto='';try{let f=JSON.parse(localStorage.getItem(LAGER+'-foto'));if(f.id===id&&fotoOk(f.src)){await husk(f.src,id);r.foto=gemtFoto=id}}catch{}}
+if(r?.foto){let id=r.foto;r.foto='';try{let f=JSON.parse(localStorage.getItem(LAGER+'-foto'));if(f.id===id&&fotoOk(f.src)){await husk(f.src,id);r.foto=gemtFoto=id;if(!FOTOS[id].ren){r.furl=f.src;r.flink=true}}}catch{besked('Fotoet kunne ikke hentes igen. Vælg det på ny.')}}
 if(r)s=r;sync();commit();document.body.dataset.klar=1})();
 </script>

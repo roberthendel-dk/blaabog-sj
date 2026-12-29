@@ -71,6 +71,32 @@ with sync_playwright() as p:
         d=h.frames[1].evaluate('[document.documentElement.scrollHeight,innerHeight,[...document.querySelectorAll("body>div>svg")].findIndex(e=>getComputedStyle(e).display!=="none")]'); assert abs(d[0]-d[1])<=2 and d[2]==(1 if w<600 else 0),(w,d)
         if w in(375,900): h.screenshot(path=O+f'embed{w}.png')
     h.close()
+    # foto fra URL: en server, der lader appen læse fotoet, og en, der ikke gør
+    png=pathlib.Path(O,'foto.png').read_bytes()
+    c.route('https://foto.test/**',lambda r:r.fulfill(status=404) if 'findes-ikke' in r.request.url else r.abort() if 'lukket' in r.request.url and r.request.headers.get('origin') else r.fulfill(body=png,content_type='image/png',headers={'Access-Control-Allow-Origin':'*'}))
+    def hent(u): g.fill('#fotourl',u); g.click('#henturl'); g.wait_for_function("!document.querySelector('#henturl').disabled")
+    def kode(i):
+        g.click('#export'); g.select_option('#format',str(i)); k,t=g.input_value('#code'),g.inner_text('#info'); g.click('#close'); return k,t
+    før=S('foto')
+    for u in('http://foto.test/a.png','javascript:alert(1)','foto.jpg'): hent(u); assert S('foto')==før and 'https://' in g.inner_text('#msg')
+    err.clear(); hent('https://foto.test/findes-ikke.png'); assert S('foto')==før and 'kan ikke hentes' in g.inner_text('#msg'); err.clear()
+    hent('https://foto.test/aaben.png?a=1&b="2'); assert S('flink') and g.evaluate('foto().ren'); k,t=kode(1); assert 'data:image' not in k and 'foto.test/aaben.png?a=1&amp;b=%222' in k and 'Fotoet hentes fra foto.test' in t and len(k)<25000,len(k)
+    gem('png','url.png'); gem('pdf','url.pdf')
+    # linket og indlagt foto viser samme udsnit. Uden sandbox, for Playwright kan ikke svare for foto.test inde i en
+    h=c.new_page(); h.on('crash',lambda _:print('FANEN GIK NED')); h.set_viewport_size({'width':960,'height':900})
+    from PIL import Image,ImageChops; import io
+    def foto_af(k): pathlib.Path(O,'k.html').write_text('<!doctype html><meta charset="utf-8"><body style="margin:0">'+k); h.goto(pathlib.Path(O,'k.html').as_uri()); h.wait_for_timeout(300); return Image.open(io.BytesIO(h.screenshot(clip={'x':30,'y':30,'width':300,'height':320}))).convert('RGB')
+    for form in('staaende','rund','liggende'):
+        for sh in(False,True):
+            g.select_option('[data-s=fform]',form); g.evaluate("sh=>{Object.assign(s,{fz:1.4,fx:.2,fy:.7,fsh:sh,flink:true,retning:'vandret'});sync();commit()}",sh); a=foto_af(kode(2)[0]); i=foto_af(kode(0)[0].replace('sandbox=""','')); g.uncheck('[data-s=flink]'); l,t=kode(2); assert 'data:image' in l and 'foto.test' not in l; e=foto_af(l)
+            for x in(a,i):
+                d=ImageChops.difference(x,e).convert('L').histogram(); n=sum(d[60:]); assert n<900,(form,sh,n)
+    a.save(O+'link.png'); h.close()
+    g.evaluate("()=>{s.fsh=false;sync();commit()}"); hent('https://foto.test/lukket.png'); assert not g.evaluate('foto().ren') and g.is_disabled('[data-s=flink]') and 'PNG' in g.inner_text('#msg')
+    g.select_option('[data-s=fform]','staaende'); g.locator('#paper svg svg').scroll_into_view_if_needed(); R=g.locator('#paper svg svg').bounding_box(); g.mouse.move(R['x']+R['width']/2,R['y']+60); g.mouse.down(); g.mouse.move(R['x']+900,R['y']+60,steps=4); g.mouse.up(); assert S('fx')==0
+    g.click('[data-gem=png]'); assert 'kan ikke komme med' in g.inner_text('#msg'); gem('json','u.json'); g.reload(); klar(); assert g.locator('#paper image').count()==1
+    g.click('#reset'); g.set_input_files('#file',O+'u.json'); g.wait_for_selector('#paper image'); assert S('furl')=='https://foto.test/lukket.png' and S('flink')
+    g.set_input_files('#fotofil',O+'foto.png'); g.wait_for_function("s.furl===''"); assert not S('flink') and g.is_hidden('#fflink')
     # projektfil med foto
     g.click('#reset'); assert S('foto')==''; g.set_input_files('#file',O+'p.json'); g.wait_for_selector('#paper image'); assert S('navn')=='Karen Eksempel' and S('retning')=='vandret'
     d=json.load(open(O+'p.json')); d['foto']='javascript:alert(1)'; d['data']['punkter'][0].update(i='__proto__',y='<b>'); d['data']['fz']=99; json.dump(d,open(O+'q.json','w')); g.set_input_files('#file',O+'q.json'); g.wait_for_function("s.foto===''"); assert S('punkter[0].i')=='punkt' and S('punkter[0].y')=='tekst' and S('fz')==4
