@@ -1,0 +1,356 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blå bog-værksted</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7efe3;font:14px system-ui;color:#231f20}[hidden]{display:none!important}
+header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#231f20;padding:15px 3%;color:white}
+strong{font-size:22px;letter-spacing:-1px}small{color:#fcf9f4;margin-right:auto}
+main{display:grid;grid-template-columns:340px 1fr;max-width:1360px;margin:auto}aside{background:#fcf9f4;padding:20px}article{padding:18px;min-width:0}
+button,input,select,textarea{font:inherit;border:1px solid #dcd4c8;border-radius:7px;background:white;color:#231f20;padding:10px}
+button{cursor:pointer;font-weight:600}button:hover{background:#ffe3bf}button:disabled{opacity:.45;cursor:default;background:white}
+button[aria-pressed=true]{background:#231f20;color:white;border-color:#231f20}header button{color:#231f20;background:#f58b1b;border:0}
+:focus-visible{outline:3px solid #f58b1b;outline-offset:2px}
+label,.lab{display:block;font-weight:600;margin:0 0 15px;font-size:13px}input:not([type=checkbox]):not([type=range]),select,textarea{width:100%;margin-top:5px;font-weight:400;font-size:14px}
+input::placeholder,textarea::placeholder{color:#756d65}input[type=checkbox]{accent-color:#f58b1b}p{line-height:1.55;font-size:13px;color:#363330}
+nav,footer{justify-content:space-between}nav{margin-bottom:13px}nav div,.gem{display:flex;gap:6px;flex-wrap:wrap}
+hr{border:none;border-top:1px solid #dcd4c8;margin:18px 0}#status{font-size:12px;color:#363330;flex:1;min-width:150px}
+dialog{border:none;border-radius:12px;width:min(540px,95%);color:inherit}dialog::backdrop{background:#231f2099}dialog textarea{height:190px;margin:8px 0 12px}#code{font:12px monospace;height:160px}
+.to{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}.to button{display:flex;align-items:center;justify-content:center;gap:8px}
+#punkter{list-style:none;margin:8px 0 10px;padding:0}
+#punkter>li{background:white;border:1px solid #dcd4c8;border-radius:9px;padding:10px;margin-bottom:9px}#punkter>li:focus-within{border-color:#f58b1b}
+.top{display:flex;gap:6px;align-items:center}.top input{margin:0!important;flex:1;min-width:0;font-weight:600!important}
+.sym{padding:4px;width:42px;height:42px;flex:none;display:grid;place-items:center}.sym svg{display:block}
+#punkter textarea{margin-top:6px;resize:vertical;min-height:66px;line-height:1.4;field-sizing:content}
+.vaelg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}.vaelg button{padding:5px 0;display:grid;place-items:center;min-height:40px;font-size:11px;font-weight:500}.vaelg button[aria-pressed=true]{background:#ffe3bf;color:#231f20;border-color:#f58b1b}
+.bund{display:flex;gap:6px;margin-top:6px}.bund button{padding:5px 10px;font-size:12px}.bund button:last-child{margin-left:auto}.bund label{margin:0 0 0 4px;font-size:12px;font-weight:500;align-self:center;display:flex;gap:5px;align-items:center}.bund input{margin:0}
+.knap{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:18px}.knap #ny{grid-column:1/-1}
+#paper{min-height:200px}#paper svg{box-shadow:0 3px 20px #231f2012;margin:0 auto}#paper [data-i]{cursor:pointer}#paper .k:hover{opacity:.75}
+.kar{display:grid;gap:4px;margin-top:6px}.kar button{padding:0;min-height:34px;font-size:13px;min-width:0}.kar button[aria-pressed=true]{background:#ffe3bf;color:#231f20;border-color:#f58b1b}
+#punkter .u{margin-top:6px}.vaelg b{grid-column:1/-1;font-size:11px;margin-top:4px}.vaelg .std{grid-column:1/-1;min-height:32px}#hoved{display:flex;align-items:center;gap:10px;width:100%;margin-top:5px;text-align:left;padding:6px 10px}#hoved svg{flex:none}.fl label{margin:0 0 8px;font-weight:500}.fl{margin-bottom:15px}
+#msg{background:#231f20;color:#fcf9f4;border-radius:7px;padding:10px 12px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}#msg button{padding:4px 10px}
+article footer{margin-top:14px}#version{text-align:center;margin:0;padding:18px 10px;font-size:12px;color:#5f5852}
+#mobilramme{width:375px;max-width:100%;border:1px solid #dcd4c8;border-radius:7px;margin:0 auto 14px;overflow:auto;max-height:65vh}
+@media(min-width:731px){article{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}}
+@media(max-width:730px){main{display:flex;flex-direction:column}article{padding:10px}header button,button{font-size:12px;padding:8px}aside{padding:14px}input:not([type=checkbox]):not([type=range]),select,textarea{font-size:16px}}
+.foto{border:2px dashed #cbbfae;border-radius:9px;padding:12px;margin:5px 0 15px;font-weight:400}.foto.over{background:#ffe3bf;border-color:#f58b1b}.foto label{margin:0 0 10px;font-weight:600}.foto p{margin:8px 0 0;font-size:12px;color:#5f5852}
+.foto .gem{margin-bottom:0}#fotovalg{margin-top:14px}#fotovalg label:last-child{margin:0}input[type=range]{width:100%;accent-color:#f58b1b;margin:6px 0 0;padding:0;border:0;background:none}
+#paper image{cursor:grab;touch-action:none}#paper image:active{cursor:grabbing}#paper [data-felt],#paper [data-vaelgfoto]{cursor:pointer}
+.bund select{width:auto!important;margin:0!important;padding:4px 6px;font-size:12px!important;min-width:0}.alder{margin-top:6px;padding:5px 10px;font-size:12px;background:#ffe3bf;border-color:#f58b1b}
+#flere{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}#flere button{padding:7px 10px;font-size:12px}.knap #ind{grid-column:1/-1}
+</style>
+<header><strong>◈ Blå bog-værksted</strong><small>● Offline</small><button id="export">Kopiér embed-kode</button></header>
+<main><aside>
+<label>Navn<input data-s="navn" maxlength="70" placeholder="Fornavn og efternavn"></label>
+<label>Titel<input data-s="titel" maxlength="120" placeholder="Fx: Formand for borgerforeningen"></label>
+<label>Kort om personen<textarea data-s="intro" maxlength="400" rows="2" placeholder="Valgfri tekst under titlen"></textarea></label>
+<div class="lab" role="group" aria-label="Foto">Foto<div class="to"><button data-foto="1">Med foto</button><button data-foto="0">Uden foto</button></div><div class="foto" id="fotofelt" style="margin-top:8px"><div class="gem"><button id="vaelgfoto">Vælg foto</button><button id="fjernfoto">Fjern foto</button><input id="fotofil" type="file" accept="image/*" hidden></div><p id="fotohjaelp"></p>
+<div id="fotovalg"><label>Fotokredit<input data-s="fkredit" maxlength="60" placeholder="Fx: Foto: Fornavn Efternavn"></label>
+<label>Udsnit<select data-s="fform"><option value="staaende">Stående</option><option value="kvadrat">Kvadrat</option><option value="rund">Rundt</option><option value="liggende">Liggende</option></select></label>
+<label>Zoom<input data-s="fz" type="range" min="1" max="4" step="0.01"></label><label>Flyt til siden<input data-s="fx" type="range" min="0" max="1" step="0.01"></label><label>Flyt op og ned<input data-s="fy" type="range" min="0" max="1" step="0.01"></label>
+<label><input data-s="fsh" type="checkbox"> Sort-hvidt</label></div></div></div>
+<label id="ffplads">Fotoets plads<select data-s="fplads"><option value="venstre">Til venstre for navnet</option><option value="hoejre">Til højre for navnet</option><option value="stort">Stort foto</option></select></label>
+<div class="lab" role="group" aria-label="Opstilling">Opstilling<div class="to"><button data-r="lodret"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3H15M1 8H15M1 13H15"/></svg>Én spalte</button><button data-r="vandret"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3H7M1 8H7M1 13H7M10 3H16M10 8H16M10 13H16"/></svg>To spalter</button></div></div>
+<b>Oplysninger</b><ol id="punkter"></ol>
+<div id="flere" role="group" aria-label="Tilføj en oplysning"></div>
+<div class="knap"><button id="ind">Indsæt fra tekst</button></div>
+<hr>
+<label id="fbredde">Bredde<select data-s="bredde"><option value="smal">Smal, som en faktaboks</option><option value="bred">Bred, som hele spalten</option></select></label>
+<label>Mærkat over navnet<input data-s="maerkat" maxlength="30" placeholder="Tomt felt: vises ikke"></label>
+<label>Farve<select data-s="color"><option value="#f58b1b">Orange</option><option value="#0064af">Blå</option><option value="#007365">Grøn</option><option value="#7745b4">Lilla</option></select></label>
+<label>Baggrund<select data-s="bg"><option value="#fcf9f4">Creme</option><option value="#ffffff">Hvid</option></select></label>
+<label>Kilde nederst til venstre<input data-s="kilde" maxlength="90" placeholder="Fx: Kilde: Næstved Kommune"></label>
+<label>Kredit nederst til højre<input data-s="kredit" maxlength="40" placeholder="Tomt felt: vises ikke"></label>
+<div class="gem"><button id="eks">Vis et eksempel</button><button id="reset">Ny blå bog</button></div></aside>
+<article><div id="msg" role="alert" hidden><span></span><button>OK</button></div>
+<nav><b>Blå bog</b><span id="status" role="status"></span><div><button id="undo" title="Fortryd (Ctrl/⌘ + Z)">Fortryd</button><button id="redo" title="Gentag (Ctrl/⌘ + Skift + Z)">Gentag</button></div></nav>
+<div id="paper"></div>
+<footer><p>Klik på en tekst i grafikken for at rette den. Træk i fotoet for at flytte udsnittet.</p><div class="gem"><button id="mobilvis">Vis mobiludgave</button><button data-gem="svg">Gem SVG</button><button data-gem="png">Gem PNG</button><button data-gem="pdf">Gem PDF</button><button data-gem="html">Gem HTML</button><button data-gem="json">Gem projekt</button><button id="open">Åbn projekt</button><input id="file" type="file" accept=".json,application/json" hidden></div></footer></article></main>
+<p id="version"></p>
+<dialog id="mobil"><b>Sådan ser grafikken ud på en telefon</b><p>Telefonen er 375 pixel bred.</p><div id="mobilramme"></div><footer><button id="mobilluk">Luk</button></footer></dialog>
+<dialog id="modal"><b>Indsæt på en anden side</b><select id="format" aria-label="Type"><option value="0">Kun den viste grafik · iframe · standard</option><option value="1">Tilpasser sig skærmen</option><option value="2">Kun den viste grafik · ren SVG</option><option value="3">Kun den viste grafik · iframe uden mobiludgave</option></select><p id="info"></p><textarea id="code" readonly aria-label="Embed-kode"></textarea><footer><button id="close">Luk</button><button id="copy">Kopiér kode</button></footer></dialog>
+<dialog id="inddialog"><b>Indsæt fra tekst</b><p>Skriv navnet på første linje og titlen på den næste. Skriv derefter overskrift, kolon og tekst. Linjer, der begynder med et årstal, bliver til en tidslinje.</p><textarea id="indtekst" aria-label="Tekst til blå bog" placeholder="Karen Eksempel
+Formand for borgerforeningen
+Født: 12. marts 1975
+Karriere:
+2003-2015: Lærer
+2015-: Skoleleder"></textarea><footer><button id="indluk">Luk</button><button id="indok">Indsæt</button></footer></dialog>
+<script>
+'use strict';
+/* Versionsnummer og standardkredit rettes her */
+const VERSION='1.1',KREDIT='Grafik: Robert Hendel',FONT='Helvetica,Arial,sans-serif',MAXP=20;
+const $=id=>document.getElementById(id),clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+
+/* ---------- Symboler. Tegnet til værktøjet i et felt på 24 x 24, de fleste delt med Tidslinje-værksted. Kun M, L, H, V, C og Z, så PDF kan læse dem ---------- */
+const prik=(x,y,r=1.15)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="FARVE" stroke="none"/>',p=d=>'<path d="'+d+'"/>',øjne=prik(8.9,9.8)+prik(15.1,9.8);
+const tegn=(t,z)=>'<text x="12" y="'+(12+z*.355).toFixed(2)+'" font-size="'+z+'" font-weight="700" text-anchor="middle" fill="FARVE" stroke="none">'+t+'</text>';
+const IKON={
+kage:['Fødselsdag',p('M7 16.8V12.2H17V16.8ZM7 14.6C8.7 16 10.3 13.2 12 14.6C13.7 16 15.3 13.2 17 14.6M12 12.2V9.6')+prik(12,7.6,1.2)],
+hus:['Hus',p('M6.6 12.2L12 7.2L17.4 12.2M8.4 10.8V16.6H15.6V10.8')],
+sted:['Sted',p('M12 17.8C8.8 14.2 7.4 12.2 7.4 10.2C7.4 7.6 9.4 5.9 12 5.9C14.6 5.9 16.6 7.6 16.6 10.2C16.6 12.2 15.2 14.2 12 17.8Z')+prik(12,10.2,1.5)],
+familie:['Familie','<circle cx="9.2" cy="9.4" r="2"/><circle cx="15.2" cy="10.6" r="1.6"/>'+p('M5.8 16.2C5.8 12.4 12.6 12.4 12.6 16.2M14 14.1C16 13.3 18 14.2 18 16.2')],
+hjerte:['Hjerte',p('M12 17C8.2 14 6.6 12.2 6.6 10C6.6 8.3 7.8 7.2 9.3 7.2C10.5 7.2 11.4 7.8 12 8.9C12.6 7.8 13.5 7.2 14.7 7.2C16.2 7.2 17.4 8.3 17.4 10C17.4 12.2 15.8 14 12 17Z')],
+skole:['Skole',p('M12 7.2L18 10L12 12.8L6 10ZM8.6 11.4V14.8C9.8 16.7 14.2 16.7 15.4 14.8V11.4M18 10V14.2')],
+job:['Arbejde',p('M6.6 9.2H17.4V16.4H6.6ZM9.8 9.2V7.2H14.2V9.2M6.6 12.4H17.4')],
+valg:['Valg og afstemning',p('M6.8 12.2H17.2V17H6.8ZM9.2 12.2V6.6H14.8V12.2M10.6 9.2L11.7 10.3L13.5 8.2')],
+tale:['Udtalelse',p('M7 7.8H17V14.4H12.6L9.6 17V14.4H7Z')],
+aktuel:['Aktuel',p('M6.8 10.4V13.4H9L15.4 16.4V7.4L9 10.4ZM9.2 13.6L10 16.8M17.6 10.6V13.2')],
+fritid:['Fritid',p('M12 6.4L13.7 10L17.6 10.4L14.7 13L15.5 16.9L12 14.9L8.5 16.9L9.3 13L6.4 10.4L10.3 10Z')],
+bold:['Sport','<circle cx="12" cy="12" r="5.4"/>'+p('M12 9.6L14.2 11.2L13.4 13.8H10.6L9.8 11.2ZM12 9.6V6.8M14.2 11.2L17 10.4M13.4 13.8L15 16.2M10.6 13.8L9 16.2M9.8 11.2L7 10.4')],
+musik:['Musik',p('M10 15.4V8L16 6.8V14.2')+'<circle cx="8.6" cy="15.4" r="1.5"/><circle cx="14.6" cy="14.2" r="1.5"/>'],
+bog:['Bog',p('M12 8.6C10.4 7.4 8.4 7.2 6.4 7.8V15.8C8.4 15.2 10.4 15.4 12 16.6C13.6 15.4 15.6 15.2 17.6 15.8V7.8C15.6 7.2 13.6 7.4 12 8.6ZM12 8.6V16.6')],
+medalje:['Pris og hæder','<circle cx="12" cy="14" r="3.2"/>'+p('M10.2 11.2L7.8 6.6H10.6L12 9.6L13.4 6.6H16.2L13.8 11.2')],
+rejse:['Rejse',p('M7 9H17V16.6H7ZM10 9V7H14V9M9.6 9V16.6M14.4 9V16.6')],
+person:['Person','<circle cx="12" cy="9.2" r="2.4"/>'+p('M7.4 17C7.4 12.6 16.6 12.6 16.6 17')],kalender:['Kalender',p('M7 8.2H17V16.8H7ZM7 11.2H17M9.7 6.4V8.2M14.3 6.4V8.2')],dok:['Dokument',p('M8.2 6.6H13.2L15.8 9.2V17.4H8.2ZM10.4 11.6H13.6M10.4 14.4H13.6')],penge:['Kroner',tegn('kr.',8.6)],lov:['Paragraf',tegn('§',12.5)],politi:['Politi',p('M12 6.4L16.5 8V12C16.5 14.8 14.6 16.7 12 17.7C9.4 16.7 7.5 14.8 7.5 12V8Z')+'<path d="M12.00 8.80L12.79 10.81L14.95 10.94L13.28 12.32L13.82 14.41L12.00 13.25L10.18 14.41L10.72 12.32L9.05 10.94L11.21 10.81Z" fill="FARVE" stroke="none"/>'],brand:['Brand',p('M12.2 6C12.6 8.8 16 10.3 16 13.6C16 16 14.3 17.6 12 17.6C9.7 17.6 8 16 8 13.6C8 12 8.8 11 9.5 10.2C9.9 11 10.4 11.4 11 11.6C10.7 9.6 11 7.6 12.2 6Z')],sygehus:['Sygehus',p('M7.2 17V6.8H16.8V17ZM12 8.7V12.3M10.2 10.5H13.8M10.6 17V14.7H13.4V17')],byg:['Byggeri',p('M9 17V6.6L16.6 8.8M6.8 17H11.2M6.6 8.8H17.4M15.6 8.8V11.6M14 11.6H17.2V14.4H14Z')],bil:['Bil',p('M6.8 15V12L8.4 8.6H15.6L17.2 12V15ZM6.8 12H17.2M8.6 15V16.4M15.4 15V16.4')],
+kontakt:['Kontakt',p('M6.6 8.2H17.4V16H6.6ZM6.8 8.6L12 12.8L17.2 8.6')],
+punkt:['Punkt',''],ingen:['Intet','']};
+function ikon(k,x,y,c,s=1.5){
+if(k==='ingen')return'';if(k==='punkt')return'<circle cx="'+x+'" cy="'+y+'" r="'+6*s+'" fill="'+c+'"/>';
+return'<g transform="translate('+ +(x-12*s).toFixed(2)+' '+ +(y-12*s).toFixed(2)+') scale('+s+')" fill="none" stroke="'+c+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10.5" stroke-width="1.9"/>'+IKON[k][1].replaceAll('FARVE',c)+'</g>'}
+
+/* ---------- Tilstand. n: overskrift, t: tekst, y: type, i: symbol. Selve fotoet ligger i FOTOS, så Fortryd ikke gemmer det mange gange ---------- */
+const TYPER={tekst:'Tekst',aar:'Tidslinje',liste:'Punkter',citat:'Citat'};
+const HJAELP={tekst:'Skriv teksten her',aar:'Én linje pr. punkt, fx:\n2015-2019: Skoleleder',liste:'Én linje pr. punkt',citat:'Skriv citatet'};
+const FASTE={'Født':['kage','tekst','Fx 12. marts 1975'],'Bopæl':['hus','tekst','Fx Næstved'],'Familie':['familie','tekst'],'Uddannelse':['skole','aar','Én linje pr. punkt, fx:\n1998-2003: Læreruddannelsen'],'Karriere':['job','aar'],'Tillidshverv':['valg','liste'],'Fritid':['fritid','tekst'],'Aktuel':['aktuel','tekst','Hvorfor er personen i avisen nu?'],'Hæder':['medalje','aar','Én linje pr. punkt, fx:\n2019: Årets underviser'],'Citat':['tale','citat']};
+const nyt=(n='')=>({n:n==='Citat'?'':n,t:'',y:FASTE[n]?.[1]||'tekst',i:FASTE[n]?.[0]||'punkt'});
+const init=()=>({v:1,navn:'',titel:'',intro:'',visfoto:true,foto:'',fkredit:'',fform:'staaende',fplads:'venstre',fz:1,fx:.5,fy:.3,fsh:false,retning:'lodret',bredde:'smal',maerkat:'Blå bog',color:'#f58b1b',bg:'#fcf9f4',kilde:'',kredit:KREDIT,punkter:['Født','Bopæl','Familie','Uddannelse','Karriere','Fritid'].map(nyt)});
+const EKS={navn:'Karen Eksempel',titel:'Formand for borgerforeningen',intro:'Opdigtet eksempel',fkredit:'Illustration: Opdigtet',fform:'staaende',fz:1,fx:.5,fy:.5,punkter:[['Født','12. marts 1975'],['Bopæl','Rækkehus i en landsby på Sydsjælland'],['Familie','Gift og mor til to'],['Uddannelse','1998-2002: Læreruddannelsen\n2012: Diplom i ledelse'],['Karriere','2002-2013: Lærer på en folkeskole\n2013-2020: Viceskoleleder\n2020-: Skoleleder'],['Tillidshverv','Formand for borgerforeningen\nMedlem af menighedsrådet'],['Fritid','Synger i kor og bader om vinteren'],['Citat','Jeg kan ikke lade være med at blande mig.']]};
+let s=init();
+const fyldt=()=>s.punkter.filter(q=>q.t.trim()),noget=()=>!!(s.navn.trim()||fyldt().length);
+
+/* ---------- Foto ---------- */
+const FOTOS={},FMAX=1600;
+const foto=()=>s.visfoto&&FOTOS[s.foto]||null;
+const billede=src=>new Promise((ok,nej)=>{let i=new Image();i.onload=()=>ok(i);i.onerror=nej;i.src=src});
+/* Skaleres ned og kodes om. Dermed forsvinder skjulte oplysninger som GPS-position */
+async function læsFoto(fil){let u=URL.createObjectURL(fil);try{let i=await billede(u),w=i.naturalWidth,h=i.naturalHeight;if(!w||!h)throw 0;let k=Math.min(1,FMAX/Math.max(w,h)),c=document.createElement('canvas'),x=c.getContext('2d');c.width=Math.round(w*k);c.height=Math.round(h*k);x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.88)}finally{URL.revokeObjectURL(u)}}
+let løbe=0;
+async function husk(src,id='f'+Date.now()+'-'+ ++løbe){let img=await billede(src);FOTOS[id]={src,img,w:img.naturalWidth,h:img.naturalHeight};return id}
+async function brugFoto(fil){if(!fil)return;let id;try{id=await husk(await læsFoto(fil))}catch{return besked('Fotoet kan ikke læses. Gem det som JPG eller PNG, og prøv igen. Billeder fra iPhone i formatet HEIC virker ikke i alle browsere.')}
+commit();let f=FOTOS[id];Object.assign(s,{foto:id,fz:1,fx:.5,fy:f.h>f.w?.3:.5,fkredit:'',visfoto:true});besked(Math.min(f.w,f.h)<350?'Fotoet er kun '+f.w+' x '+f.h+' pixel og kan blive uskarpt.':'');sync();commit()}
+/* Hvor stort fotoet er i grafikken, når det dækker rammen på w x h */
+const skala=(f,w,h)=>Math.max(w/f.w,h/f.h)*s.fz;
+/* Skærer det valgte udsnit ud. Kun udsnittet kommer med i det, læseren får. Det runde foto får baggrundens farve i hjørnerne, så det virker i PDF og alle CMS'er */
+let bagt=new Map();
+function udsnit(w,h){let f=foto(),key=[s.foto,w,h,s.fz,s.fx,s.fy,s.fsh,s.fform==='rund'?s.bg:''].join();if(bagt.has(key))return bagt.get(key);
+let k=skala(f,w,h),sw=w/k,sh=h/k,op=Math.min(w>300?2:2.5,Math.max(1,1/k)),c=document.createElement('canvas'),x=c.getContext('2d');c.width=Math.round(w*op);c.height=Math.round(h*op);
+if(s.fform==='rund'){x.fillStyle=s.bg;x.fillRect(0,0,c.width,c.height);x.beginPath();x.arc(c.width/2,c.height/2,c.width/2-1,0,7);x.clip()}
+x.imageSmoothingQuality='high';x.drawImage(f.img,(f.w-sw)*s.fx,(f.h-sh)*s.fy,sw,sh,0,0,c.width,c.height);
+if(s.fsh){let d=x.getImageData(0,0,c.width,c.height),p=d.data,r=c.width/2-1,rund=s.fform==='rund';for(let i=0;i<p.length;i+=4){if(rund){let n=i/4,a=n%c.width-r,b=(n/c.width|0)-r;if(a*a+b*b>(r-1)*(r-1))continue}p[i]=p[i+1]=p[i+2]=.299*p[i]+.587*p[i+1]+.114*p[i+2]}x.putImageData(d,0,0)}
+let ud=c.toDataURL('image/jpeg',.84);if(bagt.size>20)bagt.clear();bagt.set(key,ud);return ud}
+
+/* ---------- Tekst ---------- */
+const ctx=document.createElement('canvas').getContext('2d');
+const width=(t,z,b)=>{ctx.font=(b>=600?'bold ':'')+z+'px '+FONT;return ctx.measureText(t).width};
+/* Deler i linjer. 3 % luft, fordi læserens skrift kan være en anelse bredere end redaktørens */
+/* 8. januar, 10.000 kroner og kl. 14 deles ikke over to linjer */
+const SAMLES=/(\d\.?|\bkl\.) (?=(?:januar|februar|marts|april|maj|juni|juli|august|september|oktober|november|december|år|kroner|kr\.|procent|pct\.|mio\.|mia\.|millioner|milliarder)(?![a-zæøå])|(?<=kl\. )\d)/gi;
+function linjer(t,max,z,b=400){max*=.97;let ud=[];
+for(let afsnit of t.trim().split(/\n+/)){let l='';for(let o of afsnit.trim().replace(SAMLES,'$1\u00a0').split(/[ \t]+/)){let n=l?l+' '+o:o;if(width(n,z,b)<=max){l=n;continue}
+if(l)ud.push(l);while(width(o,z,b)>max){let k=o.length-1;while(k>1&&width(o.slice(0,k)+'-',z,b)>max)k--;ud.push(o.slice(0,k)+'-');o=o.slice(k)}l=o}if(l)ud.push(l)}return ud}
+const txt=(x,y,t,z,b,c,ekstra='')=>'<text x="'+x+'" y="'+ +y.toFixed(1)+'" font-size="'+z+'" font-weight="'+b+'" fill="'+c+'"'+ekstra+'>'+esc(t)+'</text>';
+
+
+/* ---------- Årstal og alder ---------- */
+const ÅR=/^((?:(?:siden|fra|ca\.?|cirka)\s+)?\d{4}(?:\s*[-–—]\s*(?:\d{4}(?!\d)|nu(?![a-zæøå])|i dag)|\s+og\s+\d{4}|[-–—](?=\s|:|$))?)(?!\d)\s*(?::|,|[-–—](?=\s))?\s*(.*)$/i;
+const rækker=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{let m=l.match(ÅR);return m?[m[1].replace(/\s*[-–—]\s*/,'-').replace(/-(nu|i dag)$/i,'-'),m[2]]:['',l]});
+const MD=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+/* Alder i dag ud fra en hel fødselsdato. null, hvis datoen ikke kan læses */
+function alder(t,nu=new Date()){let m=t.toLowerCase().match(/(\d{1,2})\.?\s*(jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec)[a-z]*\.?\s+(\d{4})/),d,md,å;if(m){d=+m[1];md=MD.indexOf(m[2])+1;å=+m[3]}else if(m=t.match(/(\d{1,2})[./-](\d{1,2})[./-](\d{4})/)){d=+m[1];md=+m[2];å=+m[3]}else return null;
+let f=new Date(å,md-1,d);if(f.getMonth()!==md-1||f.getDate()!==d)return null;let a=nu.getFullYear()-å-(nu.getMonth()+1<md||nu.getMonth()+1===md&&nu.getDate()<d?1:0);return a>=0&&a<120?a:null}
+/* Knappen under Født: tilføjer alderen eller retter en, der er blevet forældet */
+function alderknap(q){if(!/^født/i.test(q.n.trim()))return'';let a=alder(q.t),m=q.t.match(/\((\d+) år\)/);return a===null||m&&+m[1]===a?'':'<button class="alder" data-a="alder">'+(m?'Ret alderen til '+a+' år':'Tilføj alder: '+a+' år')+'</button>'}
+
+/* ---------- Tegning. form: smal, bred (begge én spalte) eller vandret (to spalter) ---------- */
+const FORM={smal:{w:448,z:17,lh:25,tz:23,kz:12,fb:122},bred:{w:760,z:19,lh:28,tz:32,kz:14,fb:190},vandret:{w:960,z:18,lh:26,tz:36,kz:15,fb:220}},SORT='#231f20',GRÅ='#5f5852',TOM='#8f8a85';
+const FORHOLD={staaende:1.25,kvadrat:1,rund:1,liggende:2/3};
+const form=()=>s.retning==='vandret'?'vandret':s.bredde;
+function tegnAlt(fo=form(),edit=false){
+let{w,z,lh,tz,kz,fb}=FORM[fo],m=41,B=w-2*m,ud='',c=s.color,n=v=>+(+v).toFixed(1),pk=edit?s.punkter:fyldt(),smal=fo==='smal';
+let felt=(k,t)=>t&&(edit?'<g data-felt="'+k+'">'+t+'</g>':t);
+/* Hovedet: foto, mærkat, navn, titel og tekst */
+let F=foto(),plads=edit&&!F&&s.visfoto,ligger=s.fform==='liggende',stort=s.fplads==='stort',over=stort&&(smal||fo==='bred'&&ligger),pw=0,ph=0,px=m,bund=m;
+if(F||plads){pw=over?B:stort?(fo==='bred'?320:424):fb*(ligger?1.25:1);if(s.fform==='rund')pw=Math.min(pw,stort?260:pw);pw=Math.round(pw);ph=Math.round(pw*FORHOLD[s.fform]);if(s.fplads==='hoejre')px=w-m-pw;
+if(F)ud+='<image x="'+px+'" y="'+m+'" width="'+pw+'" height="'+ph+'" preserveAspectRatio="none" href="'+udsnit(pw,ph)+'"/>'+(s.fform==='rund'?'<circle cx="'+(px+pw/2)+'" cy="'+(m+ph/2)+'" r="'+(pw/2-1.5)+'" fill="none" stroke="'+c+'" stroke-width="3"/>':'');
+else{let r=s.fform==='rund';ud+='<g data-vaelgfoto="1">'+(r?'<circle cx="'+(px+pw/2)+'" cy="'+(m+ph/2)+'" r="'+pw/2+'" fill="#ece4d8"/>':'<rect x="'+px+'" y="'+m+'" width="'+pw+'" height="'+ph+'" fill="#ece4d8"/>')+txt(px+pw/2,m+ph/2+5,'Vælg foto',15,700,GRÅ,' text-anchor="middle"')+'</g>'}
+bund=m+ph;if(F&&s.fkredit.trim()){let t='';bund+=3;for(let l of linjer(s.fkredit,pw,kz-1)){bund+=(kz-1)*1.3;t+=txt(px,bund,l,kz-1,400,GRÅ)}ud+=felt('fkredit',t);bund+=3}}
+let ved=pw&&!over,gab=smal?18:28,tx=ved&&s.fplads!=='hoejre'?m+pw+gab:m,tb=ved?B-pw-gab:B,y=over?bund+18:m,mk=s.maerkat.trim();
+if(mk){let bz=13;while(width(mk,bz,700)+18>tb&&bz>7)bz-=.5;ud+=felt('maerkat','<rect x="'+tx+'" y="'+n(y)+'" width="'+n(width(mk,bz,700)*1.03+18)+'" height="24" rx="5" fill="'+c+'"/>'+txt(tx+9,y+16.6,mk,bz,700,c==='#f58b1b'?SORT:'#ffffff'));y+=24+(smal?7:12)}
+let navn=s.navn.trim()||(edit?'Navn':''),nz=tz;if(navn){while(nz>15&&navn.split(/\s+/).some(o=>width(o,nz,700)>tb*.97))nz-=.5;let t='';y-=nz*.12;for(let l of linjer(navn,tb,nz,700)){y+=nz*1.14;t+=txt(tx,y,l,nz,700,s.navn.trim()?SORT:TOM)}ud+=felt('navn',t);y+=nz*.2}
+let titel=s.titel.trim()||(edit&&!s.navn.trim()?'Titel':'');if(titel){let t='';for(let l of linjer(titel,tb,z)){y+=lh*.96;t+=txt(tx,y,l,z,400,s.titel.trim()?SORT:TOM)}ud+=felt('titel',t)}
+let intro=s.intro.trim();if(intro){let ned=ved&&smal,ix=ned?m:tx,t='';if(ned)y=Math.max(y+6,bund+4);else y+=5;for(let l of linjer(intro,ned?B:tb,z-1)){y+=lh*.95;t+=txt(ix,y,l,z-1,400,GRÅ)}ud+=felt('intro',t)}
+y=Math.max(y+7,over?0:bund);let harHoved=y>m+8;
+/* Ét punkt med øverste kant i y0. Returnerer SVG og nederste kant */
+let punkt=(q,x0,y0,b0)=>{let ind=pk.some(o=>o.i!=='ingen')?48:0,x=x0+ind,b=b0-ind,cx=x0+16.5,cy=n(y0+16.5),yy=cy+6.5-lh,t=q.t.trim(),tom=!t,f=tom?TOM:SORT,hv='',kr='',bag='',første=true;
+for(let l of q.n.trim()?linjer(q.n,b,z,700):[]){yy+=lh;hv+=txt(x,yy,l,z,700,f)}
+if(tom)t=q.y==='aar'?'2015-2019: Skriv en linje pr. punkt':q.y==='citat'?'Skriv citatet':'Skriv teksten';
+if(q.y==='aar'){let R=rækker(t),å=Math.min(Math.max(0,...R.map(r=>r[0]?width(r[0],z-1,700)*1.04+12:0)),b*.45),sidste=0;R.forEach(([a,v],j)=>{if(j)yy+=3;let y1=yy+lh,la=a?linjer(a,å-8,z-1,700):[],lv=v?linjer(v,b-å,z-1):[];la.forEach((l,i)=>kr+=txt(x,y1+i*lh,l,z-1,700,f));lv.forEach((l,i)=>kr+=txt(n(x+å),y1+i*lh,l,z-1,400,f));
+if(a&&ind&&(hv||j)){sidste=n(y1-6);bag+='<circle cx="'+cx+'" cy="'+sidste+'" r="4.6" fill="'+c+'"/>'}yy+=Math.max(la.length,lv.length)*lh});
+if(sidste)bag='<path d="M'+cx+' '+(cy+(q.i==='ingen'?lh:q.i==='punkt'?9:17))+'V'+sidste+'" stroke="'+c+'" stroke-width="2.5" stroke-linecap="round" fill="none"/>'+bag}
+else if(q.y==='liste')for(let l of t.split('\n').map(l=>l.replace(/^\s*[-–•*]\s+/,'').trim()).filter(Boolean))linjer(l,b-16,z-1).forEach((d,i)=>{yy+=lh;if(!i)kr+='<circle cx="'+(x+4)+'" cy="'+n(yy-5.5)+'" r="3" fill="'+c+'"/>';kr+=txt(x+16,yy,d,z-1,400,f)});
+else if(q.y==='citat'){if(!/^["»”“„–-]/.test(t))t='”'+t+'”';if(hv)yy+=2;for(let l of linjer(t,b,z+2,700)){yy+=lh+(første&&!hv?0:2);første=false;kr+=txt(x,yy,l,z+2,700,f)}}
+else for(let l of linjer(t,b,z-1)){yy+=lh;kr+=txt(x,yy,l,z-1,400,f)}
+let g=ikon(q.i,cx,cy,c)+bag+(edit?'<g data-del="input">'+hv+'</g><g data-del="textarea">'+kr+'</g>':hv+kr);
+return[edit?'<g data-i="'+s.punkter.indexOf(q)+'">'+g+'</g>':g,Math.max(yy+7,q.i==='ingen'?0:cy+17)]};
+let AFST=smal?17:20,spalte=(l,x,y0,b)=>{let t='',yy=y0;l.forEach((q,j)=>{let[a,e]=punkt(q,x,yy+(j?AFST:0),b);t+=a;yy=e});return[t,yy]};
+if(pk.length){if(harHoved){y+=smal?18:24;ud+='<rect x="'+m+'" y="'+n(y)+'" width="'+B+'" height="5" fill="'+c+'"/>';y+=5+24}else y=m-6;
+if(fo==='vandret'&&pk.length>1){let kol=(B-44)/2,bedst=null;for(let i=1;i<pk.length;i++){let a=spalte(pk.slice(0,i),m,y,kol),b=spalte(pk.slice(i),m+kol+44,y,kol),h=Math.max(a[1],b[1]);if(!bedst||h<bedst[1])bedst=[a[0]+b[0],h]}ud+=bedst[0];y=bedst[1]}
+else{let[t,e]=spalte(pk,m,y,B);ud+=t;y=e}}
+/* Kilde og kredit. På samme linje, hvis der er plads */
+let ki=s.kilde.trim(),kr=s.kredit.trim();if(ki||kr){y+=kz*2.9;if(ki&&kr&&width(ki,kz)+width(kr,kz)+24>B){for(let l of linjer(ki,B,kz)){ud+=txt(m,y,l,kz,400,GRÅ);y+=kz*1.4}ud+=txt(m,y,kr,kz,400,GRÅ)}
+else{if(ki)ud+=txt(m,y,ki,kz,400,GRÅ);if(kr)ud+=txt(w-m,y,kr,kz,400,GRÅ,' text-anchor="end"')}y+=24}else y+=30;
+let hø=Math.ceil(y),max=smal?'max-width:448px;':'';
+return{w,h:hø,t:'<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 '+w+' '+hø+'" style="display:block;width:100%;'+max+'height:auto" font-family="'+FONT+'" role="img" aria-label="'+esc(alt())+'"><rect width="100%" height="100%" fill="'+s.bg+'"/>'+ud+'</svg>'}}
+const alt=()=>[[s.maerkat.trim(),s.navn.trim()].filter(Boolean).join(': '),s.titel,s.intro,foto()?s.fkredit:'',...fyldt().map(q=>(q.n.trim()?q.n.trim()+': ':'')+(q.y==='aar'||q.y==='liste'?q.t.trim().split('\n').map(l=>l.trim()).filter(Boolean).join(', '):q.t)),s.kilde,s.kredit].map(t=>t.replace(/\s+/g,' ').trim().replace(/\.$/,'')).filter(Boolean).join('. ');
+/* Bred og smal udgave i samme kode. Den smalle vises, når pladsen er under 600 pixel. Fjerner CMS'et <style>, vises den brede altid */
+function skærm(){let fo=form(),g=tegnAlt(fo).t;if(fo==='smal')return g;
+let l=tegnAlt('smal').t.replace('max-width:448px;','').replace('display:block','display:none');
+return'<div style="width:100%;container-type:inline-size"><style>@container (max-width:599px){.bb-bred{display:none!important}.bb-smal{display:block!important}}</style>'+g.replace('<svg','<svg class="bb-bred"')+l.replace('<svg','<svg class="bb-smal"')+'</div>'}
+
+/* ---------- Redigering ---------- */
+let åben=-1;
+const lille=k=>k==='ingen'?'–':'<svg width="28" height="28" viewBox="0 0 36 36" font-family="'+FONT+'" aria-hidden="true">'+ikon(k,18,18,SORT)+'</svg>';
+const vink=q=>FASTE[q.n.trim()]?.[1]===q.y&&FASTE[q.n.trim()][2]||HJAELP[q.y];
+function liste(){$('punkter').innerHTML=s.punkter.map((q,i)=>'<li data-n="'+i+'"><div class="top"><button class="sym" data-a="sym" aria-expanded="'+(åben===i)+'" aria-label="Symbol: '+IKON[q.i][0]+'" title="Vælg symbol">'+lille(q.i)+'</button><input data-p="n" maxlength="50" aria-label="Overskrift på nummer '+(i+1)+'" placeholder="Overskrift'+(q.y==='citat'?' (valgfri)':'')+'" value="'+esc(q.n)+'"></div>'
++(åben===i?'<div class="vaelg" role="group" aria-label="Symboler">'+Object.keys(IKON).map(k=>'<button data-ikon="'+k+'" aria-pressed="'+(k===q.i)+'" title="'+IKON[k][0]+'" aria-label="'+IKON[k][0]+'">'+lille(k)+'</button>').join('')+'</div>':'')
++'<textarea data-p="t" maxlength="1200" rows="2" aria-label="Tekst til nummer '+(i+1)+'" placeholder="'+esc(vink(q))+'">'+esc(q.t)+'</textarea><div data-alder>'+alderknap(q)+'</div><div class="bund"><button data-a="op" aria-label="Flyt nummer '+(i+1)+' op"'+(i?'':' disabled')+'>↑</button><button data-a="ned" aria-label="Flyt nummer '+(i+1)+' ned"'+(i<s.punkter.length-1?'':' disabled')+'>↓</button><select data-p="y" aria-label="Vis nummer '+(i+1)+' som">'+Object.entries(TYPER).map(([k,t])=>'<option value="'+k+'"'+(k===q.y?' selected':'')+'>'+t+'</option>').join('')+'</select><button data-a="fjern" aria-label="Fjern nummer '+(i+1)+'">Fjern</button></div></li>').join('');
+let har=new Set(s.punkter.map(q=>q.n.trim()));if(s.punkter.some(q=>q.y==='citat'))har.add('Citat');$('flere').innerHTML=s.punkter.length>=MAXP?'':[...Object.keys(FASTE).filter(k=>!har.has(k)),''].map(k=>'<button data-ny="'+k+'">+ '+(k||'Andet')+'</button>').join('')}
+const felt=(i,sel)=>document.querySelector('#punkter>li[data-n="'+i+'"] '+sel);
+$('punkter').addEventListener('input',e=>{let k=e.target.dataset.p;if(!k)return;let i=e.target.closest('li').dataset.n,q=s.punkter[i];q[k]=e.target.value;if(k==='y')felt(i,'textarea').placeholder=vink(q);else felt(i,'[data-alder]').innerHTML=alderknap(q);show();commitSnart()});
+$('punkter').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let i=+b.closest('li').dataset.n,a=b.dataset.a,P=s.punkter,q=P[i];
+if(b.dataset.ikon){q.i=b.dataset.ikon;åben=-1;færdig();return felt(i,'.sym').focus()}
+if(a==='sym'){åben=åben===i?-1:i;liste();return felt(i,'.sym').focus()}
+if(a==='alder'){let t='('+alder(q.t)+' år)';q.t=/\(\d+ år\)/.test(q.t)?q.t.replace(/\(\d+ år\)/,t):q.t.trim()+' '+t;færdig();return felt(i,'textarea').focus()}
+åben=-1;if(a==='fjern'){P.splice(i,1);færdig();return(felt(Math.min(i,P.length-1),'input')||$('flere').querySelector('button')).focus()}
+let j=i+(a==='op'?-1:1);[P[i],P[j]]=[P[j],P[i]];færdig();(felt(j,'[data-a='+a+']:not(:disabled)')||felt(j,'input')).focus()});
+$('flere').onclick=e=>{let k=e.target.dataset.ny;if(k===undefined)return;s.punkter.push(nyt(k));åben=-1;færdig();let f=felt(s.punkter.length-1,k?'textarea':'input');f.focus();f.scrollIntoView({block:'center'})};
+/* Klik i grafikken finder feltet i panelet */
+$('paper').onclick=e=>{if(e.target.closest('[data-vaelgfoto]'))return $('fotofil').click();let h=e.target.closest('[data-felt]'),g=e.target.closest('[data-i]'),f=h?document.querySelector('[data-s='+h.dataset.felt+']'):g?felt(g.dataset.i,e.target.closest('[data-del]')?.dataset.del||'textarea'):null;if(f){f.focus();f.scrollIntoView({block:'center'})}};
+
+/* ---------- Foto: vælg, træk ind, indsæt og flyt udsnittet ---------- */
+$('vaelgfoto').onclick=()=>$('fotofil').click();$('fotofil').onchange=e=>{let f=e.target.files[0];e.target.value='';brugFoto(f)};
+$('fjernfoto').onclick=()=>{s.foto='';s.fkredit='';sync();commit()};
+const filer=e=>[...(e.dataTransfer?.types||[])].includes('Files');
+addEventListener('dragover',e=>{if(!filer(e))return;e.preventDefault();$('fotofelt').classList.add('over')});addEventListener('dragleave',e=>{if(!e.relatedTarget)$('fotofelt').classList.remove('over')});
+addEventListener('drop',e=>{if(!filer(e))return;e.preventDefault();$('fotofelt').classList.remove('over');let f=e.dataTransfer.files[0];f?.name.endsWith('.json')?åbn(f):brugFoto(f)});
+addEventListener('paste',e=>{let f=[...(e.clipboardData?.files||[])].find(f=>f.type.startsWith('image/'));if(f&&!document.querySelector('dialog[open]')){e.preventDefault();brugFoto(f)}});
+$('paper').addEventListener('dragstart',e=>e.preventDefault());
+$('paper').addEventListener('pointerdown',e=>{let el=e.target.closest('image'),f=foto();if(!el||!f||e.button)return;e.preventDefault();let w=+el.getAttribute('width'),h=+el.getAttribute('height'),k=skala(f,w,h),r=el.getBoundingClientRect().width/w,x=e.clientX,y=e.clientY,fx=s.fx,fy=s.fy,mx=f.w*k-w,my=f.h*k-h;
+let flyt=o=>{if(o.pointerId!==e.pointerId)return;s.fx=mx>.5?clamp(fx-(o.clientX-x)/r/mx,0,1):fx;s.fy=my>.5?clamp(fy-(o.clientY-y)/r/my,0,1):fy;el.setAttribute('href',udsnit(w,h))},slip=o=>{if(o.pointerId!==e.pointerId)return;removeEventListener('pointermove',flyt);removeEventListener('pointerup',slip);removeEventListener('pointercancel',slip);sync();commit()};
+addEventListener('pointermove',flyt);addEventListener('pointerup',slip);addEventListener('pointercancel',slip)});
+
+/* ---------- Indsæt fra tekst ---------- */
+const kendt=n=>{let l=n.toLowerCase();return Object.keys(FASTE).find(k=>k.toLowerCase()===l)||[[/^(født|alder|fødselsdag)/,'Født'],[/^(bopæl|bor|adresse)/,'Bopæl'],[/^(familie|privat|civilstand|gift|børn)/,'Familie'],[/^uddannelse/,'Uddannelse'],[/^(karriere|job|arbejde|erhverv|stilling|cv)/,'Karriere'],[/^(tillidshverv|hverv|bestyrelse|politi)/,'Tillidshverv'],[/^(fritid|hobby|interesser)/,'Fritid'],[/^aktuel/,'Aktuel'],[/^(hæder|priser|pris)/,'Hæder'],[/^citat/,'Citat']].find(([r])=>r.test(l))?.[1]};
+function læs(t){let ud={navn:'',titel:'',punkter:[]},nu=null,l0=t.replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(Boolean);
+for(let l of l0){let m=!ÅR.test(l)&&l.match(/^([^:\t.,"»”]{2,40})(?::|\t)\s*(.*)$/);if(m&&m[1].trim().split(/\s+/).length<=4&&(!m[2]||!/^\d{2}/.test(m[2])||!/\d$/.test(m[1]))){
+if(/^navn$/i.test(m[1])){ud.navn=m[2];continue}if(/^titel$/i.test(m[1])){ud.titel=m[2];continue}
+let k=kendt(m[1].trim());nu={...nyt(k||''),n:k==='Citat'?'':m[1].trim(),t:m[2]};ud.punkter.push(nu)}
+else if(nu)nu.t+=(nu.t?'\n':'')+l;else if(!ud.navn&&!/^blå bog$/i.test(l))ud.navn=l;else if(!ud.titel&&ud.navn)ud.titel=l;else if(ud.navn)ud.punkter.push(nu={...nyt(),t:l})}
+for(let q of ud.punkter){let r=q.t.split('\n').filter(Boolean),år=r.filter(l=>ÅR.test(l)).length;if(år&&år>=r.length/2&&q.y!=='citat')q.y='aar';else if(q.y==='aar'||q.y==='liste'&&r.length<2)q.y='tekst';if(q.y==='tekst'&&r.length>1&&r.every(l=>/^[-–•*]\s/.test(l)))q.y='liste';if(q.y==='tekst')q.t=r.join(' ')}
+ud.navn=ud.navn.slice(0,70);ud.titel=ud.titel.slice(0,120);ud.punkter=ud.punkter.filter(q=>q.t.trim()).map(q=>({...q,n:q.n.slice(0,50),t:q.t.slice(0,1200)}));return ud}
+$('ind').onclick=()=>$('inddialog').showModal();$('indluk').onclick=()=>$('inddialog').close();
+/* Tomme felter med samme overskrift bliver fyldt ud. Udfyldte felter bliver ikke rettet */
+$('indok').onclick=()=>{let r=læs($('indtekst').value);if(!r.navn&&!r.punkter.length)return;commit();let f=fyldt(),pl=MAXP-f.length,brugt=new Set(r.punkter.map(q=>q.n.toLowerCase())),holdt=s.navn.trim()&&r.navn&&s.navn.trim()!==r.navn;if(!s.navn.trim())s.navn=r.navn;if(!holdt&&!s.titel.trim())s.titel=r.titel;
+s.punkter=[...f,...r.punkter.slice(0,pl)];$('indtekst').value='';$('inddialog').close();åben=-1;
+besked([r.punkter.length>pl?'Der er plads til '+MAXP+'. De sidste '+(r.punkter.length-pl)+' er ikke kommet med.':'',holdt?'Navnet var udfyldt i forvejen og er ikke ændret.':''].filter(Boolean).join(' '));sync();commit()};
+
+/* ---------- Visning, fortryd og gentag ---------- */
+function besked(t){$('msg').hidden=!t;$('msg').firstChild.textContent=t||'';if(t)$('msg').scrollIntoView({block:'nearest'})}$('msg').lastChild.onclick=()=>besked();
+function show(){$('paper').innerHTML=tegnAlt(form(),true).t;let n=fyldt().length,f=FOTOS[s.foto],v=s.retning==='vandret';$('status').textContent=(n===1?'1 oplysning':n+' oplysninger')+' udfyldt'+(foto()&&!s.fkredit.trim()?' · Fotoet mangler kredit':'');
+document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===s.retning));document.querySelectorAll('[data-foto]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.foto==='1')===s.visfoto));$('fotofelt').hidden=$('ffplads').hidden=!s.visfoto;$('fbredde').hidden=v;$('fotovalg').hidden=$('fjernfoto').hidden=!f;$('vaelgfoto').textContent=f?'Skift foto':'Vælg foto';
+$('fotohjaelp').textContent=f?'Træk i fotoet i grafikken for at flytte udsnittet.':'Eller træk et foto hertil. Du kan også indsætte et kopieret billede.';
+for(let b of[$('export'),$('mobilvis'),...document.querySelectorAll('[data-gem]')])b.disabled=!noget()&&b.dataset.gem!=='json'}
+let hist=[],pos=-1,zt=0,gemtFoto=null,fotoFejl=false;const LAGER='blaabog-vaerksted';
+/* Fotoet gemmes for sig og kun, når det er skiftet */
+function lager(j){try{localStorage.setItem(LAGER,j)}catch{}if(gemtFoto===s.foto)return;gemtFoto=s.foto;let f=FOTOS[s.foto];try{localStorage.removeItem(LAGER+'-foto');if(f)localStorage.setItem(LAGER+'-foto',JSON.stringify({id:s.foto,src:f.src}))}catch{if(!fotoFejl){fotoFejl=true;besked('Browseren har ikke plads til at huske fotoet. Brug "Gem projekt", hvis du vil arbejde videre senere.')}}}
+function commit(){clearTimeout(zt);let j=JSON.stringify(s);lager(j);if(j!==hist[pos]){hist=hist.slice(Math.max(0,pos-198),pos+1);hist.push(j);pos=hist.length-1}knapper()}
+const knapper=()=>{$('undo').disabled=pos<1;$('redo').disabled=pos>=hist.length-1},commitSnart=()=>{clearTimeout(zt);zt=setTimeout(commit,450)};
+function sync(){document.querySelectorAll('[data-s]').forEach(e=>e[e.type==='checkbox'?'checked':'value']=s[e.dataset.s]);liste();show()}
+function færdig(){liste();show();commit()}
+function hop(n){commit();if(!hist[pos+n])return;pos+=n;s=JSON.parse(hist[pos]);åben=-1;lager(hist[pos]);knapper();besked();sync()}
+$('undo').onclick=()=>hop(-1);$('redo').onclick=()=>hop(1);addEventListener('pagehide',commit);
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||!(e.ctrlKey||e.metaKey)||e.altKey)return;let k=e.key.toLowerCase();if(k==='z'||k==='y'){e.preventDefault();hop(k==='y'||e.shiftKey?1:-1)}});
+document.querySelector('aside').addEventListener('input',e=>{let k=e.target.dataset.s,t=e.target.type;if(!k)return;s[k]=t==='checkbox'?e.target.checked:t==='range'?+e.target.value:e.target.value;show();commitSnart()});
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{s.retning=b.dataset.r;show();commit()});
+/* Fotoet og udsnittet bliver husket, mens det er slået fra */
+document.querySelectorAll('[data-foto]').forEach(b=>b.onclick=()=>{s.visfoto=b.dataset.foto==='1';show();commit()});
+$('reset').onclick=()=>{commit();s=init();åben=-1;besked('Ny blå bog. Brug Fortryd, hvis du vil have den forrige tilbage.');sync();commit()};
+/* Eksemplets portræt er tegnet og forestiller ingen */
+function silhuet(){let c=document.createElement('canvas'),x=c.getContext('2d');c.width=800;c.height=1000;x.fillStyle='#d9e4e6';x.fillRect(0,0,800,1000);let o=(f,...a)=>{x.fillStyle=f;x.beginPath();x.ellipse(...a,0,0,7);x.fill()};o('#4a3b35',400,400,205,235);o('#4a3b35',400,540,215,150);o('#0f5c66',400,1010,340,290);x.fillStyle='#d9a98a';x.fillRect(340,560,120,190);o('#d9a98a',400,745,60,34);o('#e6b999',400,430,150,190);x.fillStyle='#4a3b35';x.beginPath();x.moveTo(245,400);x.bezierCurveTo(250,130,550,130,555,400);x.bezierCurveTo(500,330,420,300,370,290);x.bezierCurveTo(330,340,280,360,245,400);x.fill();return c.toDataURL('image/jpeg',.9)}
+$('eks').onclick=async()=>{commit();let id=await husk(silhuet(),'eksempel');s={...s,...EKS,foto:id,visfoto:true,punkter:EKS.punkter.map(([n,t])=>({...nyt(n),t}))};åben=-1;besked('Eksemplet er opdigtet. Brug Fortryd, hvis du vil have din egen blå bog tilbage.');sync();commit()};
+$('mobilvis').onclick=()=>{$('mobilramme').innerHTML=tegnAlt('smal').t;$('mobil').showModal()};$('mobilluk').onclick=()=>$('mobil').close();
+
+/* ---------- Embed-koder ---------- */
+const side=(g,m='')=>'<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(s.navn||'Blå bog')+'</title><body style="margin:0;background:'+s.bg+'">'+(m?'<main style="'+m+'">'+g+'</main>':g);
+/* Iframe uden scripts, der skifter til den smalle udgave under 600 pixel. Højden styres af padding i procent af bredden:
+   clamp() er 0 på brede sider og lægger forskellen op til den smalle udgaves højde til på smalle. Kræver hverken <style> eller scripts hos værten */
+const iframe=(flex=true)=>{let P=fo=>{let g=tegnAlt(fo);return g.h/g.w*100},fo=form(),b=P(fo),sm=P('smal'),d=(sm-b).toFixed(2),skift=flex&&fo!=='smal',ti=esc(s.navn||'Blå bog');
+return'<div style="width:100%'+(fo==='smal'?';max-width:448px':'')+'"><div style="position:relative;width:100%;height:0;padding-top:'+(skift?'calc('+b.toFixed(2)+'% + clamp('+(d<0?d+'%,(100% - 599px)*9999,0px':'0px,(599px - 100%)*9999,'+d+'%')+'))':b.toFixed(2)+'%')+'"><iframe title="'+ti+'" sandbox="" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" srcdoc="'+esc(side(skift?skærm():tegnAlt().t))+'"></iframe></div></div>'};
+function prepare(){let i=+$('format').value,smal=form()==='smal',skifter=smal?'':s.retning==='vandret'?' På telefoner skifter den selv til én spalte, så teksten kan læses.':' På telefoner skifter den selv til den smalle udgave.';
+$('code').value=[()=>iframe(),skærm,()=>tegnAlt().t,()=>iframe(false)][i]();
+$('info').textContent=['Uden scripts. Kræver tilladelse til iframe og srcdoc.'+skifter,'Uden script. Indsæt i et HTML-felt, der tillader SVG.'+skifter,'Uden script og <style>. Kræver, at CMS\'et tillader SVG.'+(smal?'':' Skaleres ned på telefoner, så teksten bliver lille.'),'Reserve, hvis standardkoden ikke vises rigtigt.'+(smal?'':' Skaleres ned på telefoner, så teksten bliver lille.')][i]+' · '+Math.ceil(new Blob([$('code').value]).size/1024)+' kB'+(foto()?' med fotoet':'');
+$('copy').textContent='Kopiér kode';$('code').select()}
+$('export').onclick=()=>{$('modal').showModal();prepare()};$('format').onchange=prepare;$('close').onclick=()=>$('modal').close();
+$('copy').onclick=async()=>{let t=$('code');t.select();try{await navigator.clipboard.writeText(t.value);$('copy').textContent='Kopieret ✓'}catch{$('copy').textContent=document.execCommand('copy')?'Kopieret ✓':'Brug ⌘C / Ctrl+C'}};
+
+/* ---------- PDF som ægte vektorer. Læser vores egen SVG og skriver den som PDF, så browserens udskrift ikke er nødvendig ---------- */
+const te=t=>Uint8Array.from(t,c=>c.charCodeAt(0)&255);
+/* Bredde og højde står i JPEG-filens SOF-felt */
+function jpegmål(b){for(let i=2;i<b.length;){let m=b[i+1];if(m>=0xC0&&m<=0xCF&&![0xC4,0xC8,0xCC].includes(m))return[b[i+7]*256+b[i+8],b[i+5]*256+b[i+6]];i+=2+b[i+2]*256+b[i+3]}throw Error('Ukendt foto')}
+async function pdf(svg){
+let doc=new DOMParser().parseFromString(svg,'image/svg+xml').documentElement,[,,vw,vh]=doc.getAttribute('viewBox').split(' ').map(Number),k=.75,PW=vw*k,PH=vh*k, /* siden har grafikkens egen størrelse */
+ud=['q '+k.toFixed(5)+' 0 0 '+(-k).toFixed(5)+' '+'0 '+PH.toFixed(2)+' cm'],mangler=false,fotos=[];
+let n=v=>+(+v).toFixed(2)+'',rgb=c=>{c=c==='white'?'#ffffff':c;return[1,3,5].map(i=>+(parseInt(c.slice(i,i+2),16)/255).toFixed(3)).join(' ')};
+let W1252={'€':128,'‚':130,'„':132,'…':133,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'™':153,'š':154,'›':155,'œ':156,'ž':158};
+let tekst=t=>[...t].map(c=>{let v=W1252[c]??c.codePointAt(0);if(v>255||v>127&&v<160&&!W1252[c]){mangler=true;v=63}return v.toString(16).padStart(2,'0')}).join('');
+let rk=(x,y,w,h,r)=>{let q=r*.4477;return r?[n(x+r)+' '+n(y)+' m',n(x+w-r)+' '+n(y)+' l',[x+w-q,y,x+w,y+q,x+w,y+r].map(n).join(' ')+' c',n(x+w)+' '+n(y+h-r)+' l',[x+w,y+h-q,x+w-q,y+h,x+w-r,y+h].map(n).join(' ')+' c',n(x+r)+' '+n(y+h)+' l',[x+q,y+h,x,y+h-q,x,y+h-r].map(n).join(' ')+' c',n(x)+' '+n(y+r)+' l',[x,y+q,x+q,y,x+r,y].map(n).join(' ')+' c h'].join(' '):[x,y,w,h].map(n).join(' ')+' re'};
+function sti(d){let t=d.match(/[a-zA-Z]|-?(?:\d+\.?\d*|\.\d+)/g)||[],i=0,o=[],x=0,y=0,sx=0,sy=0,qx=0,qy=0,c='';let tal=()=>+t[i++];
+while(i<t.length){if(/[a-zA-Z]/.test(t[i]))c=t[i++];let r=c>='a',C=c.toUpperCase(),a=r?x:0,b=r?y:0;
+if(C==='M'){x=a+tal();y=b+tal();sx=x;sy=y;o.push(n(x)+' '+n(y)+' m');c=r?'l':'L'}else if(C==='L'){x=a+tal();y=b+tal();o.push(n(x)+' '+n(y)+' l')}else if(C==='H'){x=a+tal();o.push(n(x)+' '+n(y)+' l')}else if(C==='V'){y=b+tal();o.push(n(x)+' '+n(y)+' l')}
+else if(C==='C'||C==='S'){let p=C==='C'?[a+tal(),b+tal()]:[2*x-qx,2*y-qy];qx=a+tal();qy=b+tal();x=a+tal();y=b+tal();o.push([...p,qx,qy,x,y].map(n).join(' ')+' c')}else if(C==='Z'){x=sx;y=sy;o.push('h')}else throw Error('Ukendt sti '+c)}return o.join('\n')}
+function gå(e,arv){let g=a=>e.getAttribute(a),st={...arv};for(let a of['fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','stroke-dasharray','fill-rule'])if(g(a)!=null)st[a]=g(a);
+let tf=g('transform'),nest=e.tagName==='svg'&&e!==doc,op=tf||nest;if(op)ud.push('q');
+if(nest)ud.push('1 0 0 1 '+g('x')+' '+g('y')+' cm 0 0 '+g('width')+' '+g('height')+' re W n');
+for(let[,f,v]of(tf||'').matchAll(/(\w+)\(([^)]*)\)/g)){let[a,b=0,c=0]=v.trim().split(/[\s,]+/).map(Number);if(f==='scale')ud.push(a+' 0 0 '+a+' 0 0 cm');else if(f==='translate')ud.push('1 0 0 1 '+a+' '+b+' cm');else{let q=a*Math.PI/180,C=Math.cos(q),S=Math.sin(q);ud.push([C,S,-S,C,b-b*C+c*S,c-b*S-c*C].map(v=>+v.toFixed(5)).join(' ')+' cm')}}
+let F=st.fill!=='none',S=st.stroke&&st.stroke!=='none',mal=()=>{if(F)ud.push(rgb(st.fill)+' rg');if(S)ud.push(rgb(st.stroke)+' RG '+(st['stroke-width']||1)+' w '+(st['stroke-linecap']==='round'?1:0)+' J '+(st['stroke-linejoin']==='round'?1:0)+' j ['+(st['stroke-dasharray']||'')+'] 0 d')},slut=F&&S?(st['fill-rule']==='evenodd'?'B*':'B'):F?(st['fill-rule']==='evenodd'?'f*':'f'):S?'S':'n',t=e.tagName;
+if(t==='path'){mal();ud.push(sti(g('d')),slut)}
+else if(t==='rect'){mal();let p=(a,m)=>{let v=g(a)||'0';return v.endsWith('%')?parseFloat(v)/100*m:+v};ud.push(rk(p('x',vw),p('y',vh),p('width',vw),p('height',vh),+g('rx')||0),slut)}
+else if(t==='circle'){mal();let r=+g('r');ud.push(rk((+g('cx')||0)-r,(+g('cy')||0)-r,2*r,2*r,r),slut)}
+else if(t==='image'){let b=te(atob(g('href').split(',')[1])),[bw,bh]=jpegmål(b),W=+g('width'),H=+g('height');fotos.push({d:'<</Type/XObject/Subtype/Image/Width '+bw+'/Height '+bh+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+b.length+'>>',b});ud.push('q '+W+' 0 0 '+-H+' '+g('x')+' '+(+g('y')+H)+' cm /Im'+fotos.length+' Do Q')}
+else if(t==='text'){let z=+g('font-size'),fed=+g('font-weight')>=600,sk=+g('letter-spacing')||0,T=e.textContent;ctx.font=(fed?'bold ':'')+z+'px Helvetica,Arial,sans-serif';let w=ctx.measureText(T).width+sk*T.length,x=+g('x')-(g('text-anchor')==='middle'?w/2:g('text-anchor')==='end'?w:0);mal();
+let skriv=m=>ud.push('BT /F'+(g('font-style')==='italic'?3:fed?2:1)+' '+z+' Tf '+sk+' Tc '+m+' Tr 1 0 0 -1 '+n(x)+' '+g('y')+' Tm <'+tekst(T)+'> Tj ET');if(S)skriv(1);skriv(0)}
+for(let b of e.children)gå(b,st);if(op)ud.push('Q')}
+gå(doc,{fill:'#000000'});ud.push('Q');
+let ind=await strøm(te(ud.join('\n')),new CompressionStream('deflate')),obj=['<</Type/Catalog/Pages 2 0 R/Lang(da)>>','<</Type/Pages/Kids[3 0 R]/Count 1>>','<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Contents 4 0 R/Resources<</Font<</F1 5 0 R/F2 6 0 R/F3 7 0 R>>'+(fotos.length?'/XObject<<'+fotos.map((_,i)=>'/Im'+(i+1)+' '+(9+i)+' 0 R').join('')+'>>':'')+'>>>>',{d:'<</Length '+ind.length+'/Filter/FlateDecode>>',b:ind},...['Helvetica','Helvetica-Bold','Helvetica-Oblique'].map(f=>'<</Type/Font/Subtype/Type1/BaseFont/'+f+'/Encoding/WinAnsiEncoding>>'),'<</Title<feff'+[...(s.navn||'Blå bog')].flatMap(c=>[...Array(c.length).keys()].map(i=>c.charCodeAt(i).toString(16).padStart(4,'0'))).join('')+'>/Producer(Blaa bog-vaerksted)>>',...fotos];
+let dele=[te('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n')],p=dele[0].length,off=[],skub=b=>{dele.push(b);p+=b.length};
+obj.forEach((o,i)=>{off.push(p);if(!o.b)skub(te(i+1+' 0 obj\n'+o+'\nendobj\n'));else{skub(te(i+1+' 0 obj\n'+o.d+'\nstream\n'));skub(o.b);skub(te('\nendstream\nendobj\n'))}});
+let x=p;skub(te('xref\n0 '+(obj.length+1)+'\n0000000000 65535 f \n'+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+(obj.length+1)+'/Root 1 0 R/Info 8 0 R>>\nstartxref\n'+x+'\n%%EOF'));
+if(mangler)besked('PDF-filen er gemt, men et eller flere tegn (fx emoji) kan ikke vises i PDF og er erstattet af "?".');
+return new Blob(dele,{type:'application/pdf'})}
+
+/* ---------- Filer ---------- */
+const strøm=(b,T)=>new Response(new Blob([b]).stream().pipeThrough(T)).arrayBuffer().then(x=>new Uint8Array(x));
+function save(blob,ext){let a=document.createElement('a'),n=s.navn.trim().replace(/[^\p{L}\d]+/gu,'-').replace(/^-|-$/g,'');a.href=URL.createObjectURL(blob);a.download='Blaa-bog'+(n?'-'+n:'')+(ext==='json'?'-projekt':'')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+const GEM={svg:()=>new Blob([tegnAlt().t],{type:'image/svg+xml;charset=utf-8'}),pdf:()=>pdf(tegnAlt().t),
+html:()=>new Blob([side(skærm(),'max-width:'+FORM[form()].w+'px;margin:auto')],{type:'text/html;charset=utf-8'}),
+json:()=>new Blob([JSON.stringify({format:'blaabog-projekt',version:1,data:s,foto:FOTOS[s.foto]?.src||''},null,1)],{type:'application/json'}),
+png:()=>new Promise((ok,nej)=>{let g=tegnAlt(),k=Math.min(g.w<500?4:2.5,16000/g.h),img=new Image(),cv=document.createElement('canvas');cv.width=Math.round(g.w*k);cv.height=Math.round(g.h*k);
+img.onload=async()=>{/* Safari skal have et øjeblik til fotoet inde i SVG'en */await new Promise(r=>setTimeout(r,foto()?150:0));cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(img.src);cv.toBlob(b=>b?ok(b):nej(),'image/png')};img.onerror=nej;
+img.src=URL.createObjectURL(new Blob([g.t.replace('width="100%"','width="'+cv.width+'" height="'+cv.height+'"').replace(/style="[^"]*"/,'')],{type:'image/svg+xml;charset=utf-8'}))})};
+document.querySelectorAll('[data-gem]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{save(await GEM[b.dataset.gem](),b.dataset.gem)}catch{besked('Filen kunne ikke gemmes i denne browser.')}b.disabled=false});
+/* Kontrollerer en tilstand udefra. Returnerer en ren kopi eller null */
+function tjek(d){if(!d||d.v!==1||!Array.isArray(d.punkter))return null;let r=init(),t=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+for(let[k,n]of[['navn',70],['titel',120],['intro',400],['fkredit',60],['maerkat',30],['kilde',90],['kredit',40],['foto',40]])r[k]=t(d[k],n);r.fsh=d.fsh===true;r.visfoto=d.visfoto!==false&&d.fplads!=='ingen';
+for(let[k,a,b]of[['fz',1,4],['fx',0,1],['fy',0,1]])if(Number.isFinite(d[k]))r[k]=clamp(d[k],a,b);
+document.querySelectorAll('select[data-s]').forEach(e=>{let k=e.dataset.s;if([...e.options].some(o=>o.value===d[k]))r[k]=d[k]});if(d.retning==='vandret')r.retning='vandret';
+r.punkter=d.punkter.slice(0,MAXP).filter(q=>q&&typeof q==='object').map(q=>({n:t(q.n,50),t:t(q.t,1200),y:typeof q.y==='string'&&Object.hasOwn(TYPER,q.y)?q.y:'tekst',i:typeof q.i==='string'&&Object.hasOwn(IKON,q.i)?q.i:'punkt'}));return r}
+const fotoOk=x=>typeof x==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x);
+$('open').onclick=()=>$('file').click();$('file').onchange=e=>{let f=e.target.files[0];e.target.value='';if(f)åbn(f)};
+async function åbn(f){let d;try{d=JSON.parse(await f.text())}catch{}
+let r=d?.format==='blaabog-projekt'?tjek(d.data):null;if(!r)return besked('Filen kan ikke læses. Vælg en projektfil, der er gemt med "Gem projekt" i Blå bog-værksted.');
+let fejl=false;r.foto='';if(d.foto)try{if(!fotoOk(d.foto))throw 0;r.foto=await husk(d.foto)}catch{fejl=true}commit();s=r;åben=-1;besked(fejl?'Fotoet i filen kunne ikke læses. Vælg det igen.':'');sync();commit()}
+
+/* ---------- Start. Det seneste arbejde ligger i browseren ---------- */
+$('version').textContent='Udviklet af RH - version '+VERSION;
+(async()=>{let r=null;try{r=tjek(JSON.parse(localStorage.getItem(LAGER)))}catch{}
+if(r?.foto){let id=r.foto;r.foto='';try{let f=JSON.parse(localStorage.getItem(LAGER+'-foto'));if(f.id===id&&fotoOk(f.src)){await husk(f.src,id);r.foto=gemtFoto=id}}catch{}}
+if(r)s=r;sync();commit();document.body.dataset.klar=1})();
+</script>
