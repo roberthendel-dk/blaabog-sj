@@ -111,4 +111,5 @@ with sync_playwright() as p:
             for(let i=0;i<T.length;i++)for(let j=0;j<i;j++){let a=T[i][1],b=T[j][1];if(Math.min(a.right,b.right)-Math.max(a.x,b.x)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y)>5)r.push('OVERLAP '+T[i][0]+' / '+T[j][0])}d.remove();return r}""",fo); assert not bad,(fo,pl,bad[:4])
     g.evaluate("()=>{s.visfoto=true;s.punkter=Object.keys(IKON).slice(8).map(k=>({i:k,n:IKON[k][0],y:'tekst',t:'Tekst'}));sync();commit()}"); g.select_option('[data-s=fplads]','venstre'); gem('pdf','ikoner.pdf'); gem('png','ikoner.png')
     m=b.new_page(viewport={'width':375,'height':800}); m.goto(APP); m.wait_for_selector('body[data-klar]',state='attached'); m.click('#eks'); m.wait_for_selector('#paper image'); m.screenshot(path=O+'mobilapp.png',full_page=True); assert m.evaluate('document.documentElement.scrollWidth')<=375
+    err=[e for e in err if 'net::ERR_FAILED' not in e] # den lukkede server ovenfor
     assert not err,err; b.close(); print('Alle test bestået. Filer:',O)
